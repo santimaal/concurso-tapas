@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concurso de tapas y postres</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css">
+<style>
+main{max-width:620px;margin:auto;padding:4px 16px 40px}
+header{color:#fff;padding:6px 4px 18px;display:grid;gap:8px}
+header h1{font-size:clamp(32px,9vw,46px)}
+.hoja{background:#fff;border-radius:24px;padding:18px;display:grid;gap:16px}
+.arte{display:flex;justify-content:center}.arte svg{width:42%}
+.mios{display:grid;gap:10px}.mios div.f{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
+.mios .plato{width:76px;height:76px;border-radius:14px}
+small{color:var(--gris);font-size:14px;font-weight:700}
+.pasos{display:flex;gap:6px}.pasos button{flex:1;min-height:44px;padding:0;background:none}
+.pasos button::before{content:'';display:block;height:10px;border-radius:9px;background:#ffffff55}
+.pasos .hecho::before{background:var(--amarillo)}.pasos [aria-current]::before{background:#fff;height:16px}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carta{position:relative;padding:0;overflow:hidden;border-radius:18px;background:#fff;border:3px solid var(--linea);text-align:left;display:grid;grid-template-rows:auto 1fr}
+.carta .plato{aspect-ratio:1}
+.carta>span{padding:9px 11px 11px;line-height:1.2;overflow-wrap:anywhere;font-weight:900}
+.carta small{display:block}
+.carta.puesta{border-color:var(--amarillo);background:#fff6da}
+.num{background:var(--amarillo);border-radius:50%;display:grid;place-items:center;font:400 20px 'Lilita One',sans-serif;width:36px;height:36px}
+.carta .num{position:absolute;top:8px;left:8px;width:52px;height:52px;font-size:28px;border:3px solid #fff}
+.lupa{position:absolute;right:0;top:0;min-height:48px;width:48px;padding:0;background:#3a0710aa;border-radius:0 17px 0 14px;color:#fff;display:grid;place-items:center}
+.celda{position:relative;display:grid}
+.orden{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.orden li{display:grid;grid-template-columns:36px 1fr 46px 46px;gap:8px;align-items:center;font-weight:900;overflow-wrap:anywhere;line-height:1.2}
+.orden button{padding:0;background:#fbe6ea}
+.pie{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:12px 18px;background:#fff;border-top:2px solid var(--linea);border-radius:0 0 24px 24px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+.pie .si:only-child{grid-column:1/-1}
+#zoom{padding:0;overflow:hidden}#zoom img{width:100%;max-height:75vh;object-fit:contain;background:#000}#zoom div{padding:14px;display:grid;gap:10px;font-weight:900}
+</style></head><body>
+<div class="luces"></div><main id="app"><header><h1>Concurso de tapas y postres</h1><p>Conectando…</p></header></main>
+<dialog id="zoom"></dialog>
+<script src="config.js"></script><script src="comun.js"></script>
+<script>{
+const incrustado = new URLSearchParams(location.search).has('embed');
+const personal = /^#soy=([0-9a-f]{32})$/.exec(location.hash)?.[1];
+let token = personal || guarda.leer('token'), v = null, clave = '', editando = false, cambiando = false, paso = 0, voto = null, ponerGrupos = null;
+if (personal && !incrustado) { guarda.poner('token', token); guarda.poner('voto', null); history.replaceState(null, '', location.pathname); }
+const app = $('#app');
+const pagina = (titulo, sub, cuerpo) => { ponerGrupos = null; app.innerHTML = `<header><h1>${esc(titulo)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</header>${cuerpo ? `<div class="hoja">${cuerpo}</div>` : ''}`; };
+const reconectar = conectar(version => rpc('vista', { p_token: token, p_version: version }), n => {
+  const k = JSON.stringify([n.fase, n.yo && [n.yo.id, n.yo.nombre, n.yo.grupo, n.yo.con, n.yo.platos, n.yo.votado], n.urna, n.fase === 'votacion' && n.premios]);
+  if (v && v.fase !== n.fase) { editando = cambiando = false; paso = 0; }
+  v = n;
+  if (!v.yo && token) { token = null; editando = false; if (!incrustado) { guarda.poner('token', null); guarda.poner('voto', null); } voto = null; }
+  if (k !== clave && !(editando && v.fase === 'inscripcion')) { clave = k; pintar(); }
+  ponerGrupos?.(v.grupos || []);
+});
+
+const mios = () => `<div class="mios">${v.yo.platos.map(d => `<div class="f">${imagen(d)}<div><b>${esc(d.nombre)}</b><br><small>${CAT[d.cat].uno}</small></div></div>`).join('')}</div>`;
+
+function pintar() {
+  if (v.fase === 'inscripcion') return v.yo && !editando ? dentro() : apuntarse();
+  if (!v.yo) return pagina('La inscripción está cerrada', '', `<div class="arte">${DIBUJO.tapa}${DIBUJO.postre}</div><p>Si te falta apuntarte, pide a quien lleva la tele que vuelva a abrir la inscripción. Si ya te habías apuntado, pídele tu QR personal.</p>`);
+  if (v.fase === 'resultados') return pagina('¡Mira la tele!', 'Empieza la entrega de premios.', `<div class="arte">${DIBUJO.tapa}${DIBUJO.postre}</div>`);
+  if (v.yo.votado && !cambiando) {
+    pagina(`¡Voto enviado, ${v.yo.nombre}!`, 'Los resultados saldrán en la tele cuando se cierre la votación.', `<div class="arte">${DIBUJO.tapa}${DIBUJO.postre}</div><button class="no" id="cambiar">Cambiar mi voto</button>`);
+    $('#cambiar').onclick = () => { cambiando = true; paso = 0; voto = null; votar(); };
+    return;
+  }
+  votar();
+}
+
+function apuntarse() {
+  pagina(editando ? 'Cambia tus datos' : '¡Apúntate al concurso!', 'Son 2 platos por persona o por grupo: tapas, postres o uno de cada.', '<div id="f"></div>');
+  ponerGrupos = ficha($('#f'), {
+    grupos: v.grupos, valor: editando ? v.yo : null, boton: editando ? 'Guardar cambios' : 'Apuntarme', borrador: editando || incrustado ? null : 'ficha',
+    cancelar: editando ? () => { editando = false; pintar(); } : null,
+    async enviar(d) {
+      if (editando) { await rpc('editar', { p_token: token, p_datos: d }); editando = false; clave = ''; } else {
+        const t = guarda.leer('token-nuevo') || aleatorio();
+        guarda.poner('token-nuevo', t); // si se corta la conexion, el reintento no duplica
+        await rpc('alta', { p_token: t, p_datos: d });
+        token = t; guarda.poner('token', t); guarda.poner('token-nuevo', null);
+      }
+      scrollTo(0, 0); reconectar();
+    },
+  });
+}
+
+function dentro() {
+  pagina(`¡Estás dentro, ${v.yo.nombre}!`, 'Deja esta página abierta: cuando empiece la votación, aparecerá aquí sola.', `${v.yo.grupo ? `<p><b>${v.yo.con ? `Vas en grupo con ${esc(v.yo.con)}.` : 'Todavía no se ha unido nadie a tu grupo.'}</b> ${v.yo.con ? 'Compartís platos, pero cada persona vota por separado.' : 'Pide a los demás que escaneen el QR y elijan «En grupo» y tu nombre.'}</p>` : ''}${mios()}<button class="no" id="editar">Cambiar platos o grupo</button>`);
+  $('#editar').onclick = () => { editando = true; pintar(); };
+}
+
+// ---- votacion: un paso por categoria y otro por premio especial ----
+function pasos() {
+  const todos = [...v.urna.tapa, ...v.urna.postre];
+  return [
+    ...['tapa', 'postre'].filter(c => v.urna[c].length).map(c => ({ k: c, platos: v.urna[c], max: v.urna[c].length, t: `Ordena ${c === 'tapa' ? 'las tapas' : 'los postres'}`, s: 'Toca los platos del mejor al peor. Los que has hecho no salen.' })),
+    ...v.premios.map(x => ({ k: x, premio: true, platos: todos, max: Math.min(3, todos.length), t: PREMIO[x].t, s: `${PREMIO[x].p} Elige tus ${Math.min(3, todos.length)} favoritos, en orden.` })),
+  ];
+}
+function cargarVoto(ps) {
+  const g = voto || (!incrustado && guarda.leer('voto')) || (v.yo.votos ? v.yo.votos : {});
+  voto = {};
+  for (const p of ps) { const ids = p.platos.map(d => d.id); voto[p.k] = (Array.isArray(g[p.k]) ? g[p.k] : []).filter(i => ids.includes(i)).slice(0, p.max); }
+}
+function votar(error = '') {
+  const ps = pasos();
+  cargarVoto(ps);
+  if (!ps.length) return pagina('No hay nada que votar', 'Todavía no hay platos de otras personas.', '');
+  paso = Math.min(paso, ps.length - 1);
+  const p = ps[paso], mio = voto[p.k], lleno = x => voto[x.k].length === x.max, por = Object.fromEntries(p.platos.map(d => [d.id, d]));
+  const faltan = p.max - mio.length, ultimo = paso === ps.length - 1;
+  ponerGrupos = null;
+  app.innerHTML = `<div class="pasos">${ps.map((x, i) => `<button class="${lleno(x) ? 'hecho' : ''}" ${i === paso ? 'aria-current="step"' : ''} data-paso="${i}" aria-label="${esc(x.t)}"></button>`).join('')}</div>
+  <header><h1>${esc(p.t)}</h1><p>${esc(p.s)}</p></header><div class="hoja">
+  <div class="rejilla">${p.platos.map(d => { const n = mio.indexOf(d.id) + 1; return `<div class="celda"><button class="carta ${n ? 'puesta' : ''}" data-id="${d.id}" aria-pressed="${!!n}">${imagen(d)}<span>${esc(d.nombre)}${p.premio ? `<small>${CAT[d.cat].uno}</small>` : ''}</span>${n ? `<b class="num">${n}</b>` : ''}</button>${d.foto ? `<button class="lupa" data-zoom="${d.id}" aria-label="Ampliar foto de ${esc(d.nombre)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg></button>` : ''}</div>`; }).join('')}</div>
+  ${mio.length > 1 ? `<h2>Tu orden</h2><ol class="orden">${mio.map((id, i) => `<li><b class="num">${i + 1}</b><span>${esc(por[id].nombre)}</span><button data-sube="${i}" ${i ? '' : 'disabled'} aria-label="Subir ${esc(por[id].nombre)}">▲</button><button data-sube="${i + 1}" ${i < mio.length - 1 ? '' : 'disabled'} aria-label="Bajar ${esc(por[id].nombre)}">▼</button></li>`).join('')}</ol>` : ''}
+  <p class="error" role="alert">${esc(error)}</p>
+  <div class="pie">${paso ? '<button class="no" id="atras">Atrás</button>' : ''}<button class="si" id="sigue" ${faltan ? 'disabled' : ''}>${faltan ? `Te ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}` : ultimo ? 'Enviar mi voto' : 'Siguiente'}</button></div></div>`;
+}
+const ir = n => { paso = n; votar(); scrollTo(0, 0); };
+app.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b || !v?.urna || !$('.pasos')) return;
+  const ps = pasos(), p = ps[paso], mio = voto[p.k], d = b.dataset;
+  const guardaVoto = () => { if (!incrustado) guarda.poner('voto', voto); };
+  if (d.zoom) {
+    const x = p.platos.find(y => y.id === d.zoom), z = $('#zoom');
+    z.innerHTML = `${imagen(x).replace('class="plato"', '')}<div>${esc(x.nombre)}<button class="no">Cerrar</button></div>`;
+    $('button', z).onclick = () => z.close();
+    return z.showModal();
+  }
+  if (d.paso) return ir(+d.paso);
+  if (d.id) {
+    const i = mio.indexOf(d.id);
+    if (i >= 0) mio.splice(i, 1); else if (mio.length < p.max) mio.push(d.id); else return votar(`Ya tienes ${p.max}. Toca uno de los elegidos para quitarlo.`);
+    guardaVoto(); votar();
+    return $(`[data-id="${d.id}"]`)?.focus({ preventScroll: true });
+  }
+  if (d.sube) { const i = +d.sube; [mio[i - 1], mio[i]] = [mio[i], mio[i - 1]]; guardaVoto(); return votar(); }
+  if (b.id === 'atras') return ir(paso - 1);
+  if (b.id === 'sigue') {
+    if (paso < ps.length - 1) return ir(paso + 1);
+    const falta = ps.findIndex(x => voto[x.k].length < x.max);
+    if (falta >= 0) { ir(falta); return votar('Te falta completar este paso.'); }
+    b.disabled = true;
+    try {
+      await rpc('votar', { p_token: token, p_votos: Object.fromEntries(['tapa', 'postre', ...v.premios].map(x => [x, voto[x] || []])) });
+      guarda.poner('voto', null); voto = null; cambiando = false; clave = ''; scrollTo(0, 0); reconectar();
+    } catch (x) { votar(x.message); }
+  }
+});
+}</script></body></html>

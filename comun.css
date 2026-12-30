@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap');
+:root{--rojo:#d3122f;--vino:#8f0a20;--amarillo:#ffc93c;--rosa:#ff9dbd;--verde:#0b5d3b;--tinta:#3a0710;--gris:#75545a;--linea:#f0d3d8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--rojo);color:var(--tinta);font:500 17px/1.45 Nunito,'Trebuchet MS',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One','Arial Rounded MT Bold',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}img,svg{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:10px 20px;background:#fff;font-weight:900}
+button.si{background:var(--amarillo);color:var(--tinta);box-shadow:0 4px 0 #c98f00}
+button.si:active{transform:translateY(3px);box-shadow:0 1px 0 #c98f00}
+button.no{background:#fbe6ea;color:var(--vino)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #1b6fe0;outline-offset:2px}
+input[type=text]{width:100%;min-height:48px;border:2px solid var(--linea);border-radius:12px;padding:8px 14px;background:#fff}
+label.campo{display:grid;gap:5px;font-weight:700}
+.error{color:#a3001d;font-weight:900}.error:empty{display:none}
+.luces{height:54px;background:repeat-x center top/240px 54px}
+.luces i{display:block;height:100%;background:repeat-x center top/240px 54px;animation:luz 1.6s infinite steps(2,jump-none)}
+@keyframes luz{from{opacity:0}to{opacity:1}}
+/* ficha de participante */
+.ficha{display:grid;gap:16px}
+.ficha fieldset{border:2px solid var(--linea);border-radius:18px;margin:0;padding:14px;display:grid;gap:12px}
+.ficha legend{font:400 20px 'Lilita One',Nunito,sans-serif;padding:0 8px}
+.foto{position:relative;display:grid;place-items:center;height:170px;border-radius:14px;background:#fdeef1;overflow:hidden;cursor:pointer;font-weight:900;text-align:center;color:var(--vino)}
+.foto:focus-within{outline:4px solid #1b6fe0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.foto svg{height:96px;margin:auto}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tipo label{position:relative}
+.tipo input{position:absolute;opacity:0}
+.tipo span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid var(--linea);font-weight:900}
+.tipo input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+.tipo input[value=postre]:checked+span{background:var(--rosa);border-color:var(--rosa);color:var(--tinta)}
+.tipo input:focus-visible+span{outline:4px solid #1b6fe0}
+.plato{background:#fdeef1;display:grid;place-items:center;overflow:hidden}
+.plato img{width:100%;height:100%;object-fit:cover}
+.plato svg{width:76%;height:76%}
+.corte{position:fixed;z-index:50;inset:auto 0 0;background:var(--tinta);color:#fff;text-align:center;font-weight:900;padding:12px}
+dialog{border:0;border-radius:24px;padding:22px;width:min(560px,94vw);max-height:92vh;color:var(--tinta);background:#fff}
+dialog::backdrop{background:#3a0710cc}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grupos{display:grid;gap:8px}
+.grupos label{position:relative;cursor:pointer}
+.grupos input{position:absolute;opacity:0}
+.grupos label>span{display:grid;gap:2px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;line-height:1.25;overflow-wrap:anywhere}
+.grupos small{color:var(--gris);font-weight:700}
+.grupos input:checked+span{border-color:var(--verde);background:#e9f6ef;box-shadow:inset 0 0 0 2px var(--verde)}
+.grupos input:focus-visible+span{outline:4px solid #1b6fe0}

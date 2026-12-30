@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concurso en la tele</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css">
+<style>
+body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:clamp(16px,1.25vw,24px)}
+.barra{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:0 3vw;color:#fff}
+.barra h1{font-size:clamp(28px,3.2vw,60px);flex:1 1 auto}
+.fases{display:flex;list-style:none;margin:0;padding:5px;gap:4px;background:var(--vino);border-radius:99px}
+.fases li{padding:6px 18px;border-radius:99px;font-weight:900;color:#ffd5de}
+.fases .ya{background:var(--amarillo);color:var(--tinta)}
+#panel{display:grid;grid-template-columns:minmax(300px,31vw) 1fr;gap:3vw;padding:2.2vh 3vw 3vh;align-items:start}
+.qrs{background:#fff;border-radius:28px;padding:22px;display:grid;gap:12px;text-align:center;justify-items:center}
+.qrs h2{font-size:clamp(24px,2.2vw,42px)}
+.qrs>.qr{width:min(100%,46vh);margin:-14px 0}
+.qrs b.url{overflow-wrap:anywhere;font-size:1.1em}
+.der{color:#fff;display:grid;gap:2.2vh;align-content:start}
+.gran{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gran strong{font:400 clamp(60px,8vw,150px)/.9 'Lilita One',sans-serif;color:var(--amarillo)}
+.gran span{font:400 clamp(24px,2.6vw,48px)/1.05 'Lilita One',sans-serif;flex:1 1 200px}
+.gran svg{height:clamp(80px,17vh,170px);width:auto}
+.der button{color:var(--tinta)}
+.gente{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.junto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:32px;border:3px dashed var(--rosa)}.junto em{font-style:normal;font-weight:900;padding-right:12px}
+.gente button{border-radius:99px;display:flex;gap:10px;align-items:center;font-size:1.1em;padding:8px 20px}
+.gente .hecho{background:var(--amarillo)}
+.der .gente .falta{background:var(--vino);color:#fff}
+.gente svg{width:22px;height:22px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.botones .si{font-size:1.15em;padding-inline:28px}
+.der .botones .sec{background:var(--vino);color:#fff}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,9.5vw,190px),1fr));gap:12px}
+.muro figure{margin:0;background:#fff;color:var(--tinta);border-radius:16px;overflow:hidden}
+.muro .plato{aspect-ratio:4/3}.muro figcaption{padding:6px 10px 8px;font-weight:900;font-size:.85em;line-height:1.2;overflow-wrap:anywhere}
+dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%);margin:auto}
+.caja label.tic{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:700}.tic input{width:22px;height:22px}
+#d.marco{width:min(480px,94vw);padding:0;overflow:hidden}#d iframe{border:0;width:100%;height:78vh;display:block}#d.marco button{border-radius:0;width:100%}
+/* presentacion */
+#deck{position:fixed;inset:0;z-index:20;background:var(--rojo);color:#fff;overflow:hidden;container-type:size}
+#deck .dia{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:3cqh;padding:9cqh 7cqw 11cqh;animation:entra .45s ease-out}
+@keyframes entra{from{transform:translateX(6cqw);opacity:0}}
+#deck h2{font-size:min(9cqw,17cqh)}#deck h3{font-size:min(4.4cqw,8cqh)}
+#deck p{font-size:min(2.4cqw,4.6cqh);font-weight:700;max-width:34em;text-wrap:balance}
+.dia.tapa{background:var(--verde)}.dia.postre{background:var(--rosa);color:var(--tinta)}.dia.premio{background:var(--amarillo);color:var(--tinta)}
+.dia .par{display:flex;gap:5cqw;justify-content:center}.dia .par svg{height:34cqh;width:auto}
+.cifras{display:flex;gap:7cqw}.cifras b{display:block;font:400 min(15cqw,30cqh)/1 'Lilita One',sans-serif;color:var(--amarillo)}
+.cifras span{font-size:min(2.6cqw,5cqh);font-weight:900}
+.lugar{display:flex;gap:4cqw;align-items:center;justify-content:center;flex-wrap:wrap}
+.pieza{display:grid;gap:1.6cqh;justify-items:center;max-width:78cqw}
+.pieza .plato{height:44cqh;width:min(58cqh,46cqw);border-radius:3cqh;border:1cqh solid #fff}
+.pieza.oro .plato{border-color:var(--amarillo);height:46cqh;width:min(64cqh,50cqw)}
+.premio .pieza .plato{border-color:#fff}
+.lugar.varios .plato{height:30cqh;width:min(36cqh,24cqw)}.lugar.varios .pieza{max-width:26cqw}.lugar.varios h3{font-size:min(2.6cqw,5cqh)!important}
+.lugar.muchos{gap:2cqh 2cqw}.lugar.muchos .plato{height:16cqh;width:20cqh}.lugar.muchos h3{font-size:min(1.8cqw,3.4cqh)!important}.lugar.muchos p{font-size:min(1.4cqw,2.6cqh)!important}
+.sigue{display:flex;gap:4cqw;justify-content:center;font-weight:900;font-size:min(2cqw,3.8cqh)}
+.tabla{list-style:none;margin:0;padding:0;width:84cqw;display:grid;gap:1cqh;text-align:left}
+.tabla li{display:grid;grid-template-columns:6cqw 8cqh 1fr 18cqw 15cqw;gap:1.5cqw;align-items:center;font-size:min(2cqw,3.4cqh);font-weight:900;line-height:1.1}
+.tabla .plato{height:6.2cqh;width:8cqh;border-radius:1cqh}
+.tabla .pos{font:400 min(3.4cqw,5.4cqh)/1 'Lilita One',sans-serif;text-align:right}
+.tabla small{color:inherit;font-size:.78em;display:block}
+.tabla .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.1em}
+.via{height:2.6cqh;border-radius:9cqh;background:#0003}.via i{display:block;height:100%;border-radius:9cqh;background:#fff}
+.tabla .top .via i{background:var(--amarillo)}.postre .tabla .top .via i{background:var(--rojo)}
+.mando{position:absolute;z-index:3;inset:auto 0 0;display:flex;gap:10px;align-items:center;justify-content:center;padding:1.4cqh 2cqw}
+.mando button{background:#3a0710;color:#fff;min-width:56px;min-height:44px;font-size:17px;padding:6px 16px}
+.mando span{font-weight:900;font-size:17px;background:#3a0710;color:#fff;border-radius:12px;padding:8px 14px}
+#deck.quieto .mando{opacity:0}.mando{transition:opacity .4s}#deck.quieto{cursor:none}
+.dia>:not(.conf){position:relative}.lugar.varios{align-items:flex-start}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-6cqh;width:1.3cqw;height:2.6cqh;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(4cqw,112cqh) rotate(900deg)}}
+@media(max-width:760px){body{display:block}#panel{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.fases li{padding:5px 11px;font-size:14px}.tabla li{grid-template-columns:8cqw 1fr 24cqw}.tabla .plato,.tabla .via{display:none}.sigue{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+</style></head><body>
+<div class="luces"></div>
+<div class="barra"><h1>Concurso de tapas y postres</h1><ol class="fases"><li data-f="inscripcion">Inscripción</li><li data-f="votacion">Votación</li><li data-f="resultados">Resultados</li></ol></div>
+<main id="panel"><p style="color:#fff">Conectando…</p></main>
+<dialog id="d"></dialog>
+<div id="deck" class="quieto" hidden></div>
+<script src="config.js"></script><script src="comun.js"></script>
+<script>{
+// La clave llega una vez en el enlace (#clave=...), se recuerda en este navegador y se quita de la barra.
+const enlace = /^#clave=([0-9a-f]{32})$/.exec(location.hash)?.[1];
+if (enlace) { guarda.poner('clave-tele', enlace); history.replaceState(null, '', location.pathname); }
+const llave = enlace || guarda.leer('clave-tele') || '';
+const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: a === 'alta' ? { ...d, token: aleatorio() } : d }); reconectar(); };
+const base = new URL('./', location.href).href;
+const panel = $('#panel'), dlg = $('#d'), deck = $('#deck');
+let ponerGrupos = null, v = null, dias = [], n = 0, huella = '';
+const uds = (x, uno, varios) => `${x} ${x === 1 ? uno : varios}`;
+const hecho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 6L20 5"/></svg>';
+
+const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_version: version }), x => {
+  v = x;
+  ponerGrupos?.(v.grupos);
+  const h = JSON.stringify(v.resultados);
+  if (h !== huella) { huella = h; dias = v.resultados ? montar(v.resultados) : []; n = Math.min(n, Math.max(0, dias.length - 1)); if (!v.resultados) cerrarDeck(); else if (!deck.hidden) ver(n); }
+  pintar();
+}, () => { panel.innerHTML = '<div class="qrs"><h2>Falta la clave</h2><p>Abre esta página con el enlace completo de la tele, el que termina en #clave=…</p></div>'; });
+
+function pintar() {
+  for (const li of document.querySelectorAll('.fases li')) li.className = li.dataset.f === v.fase ? 'ya' : '';
+  const ps = v.participantes, votos = ps.filter(p => p.votado).length, f = v.fase, eqs = [...new Set(ps.map(p => p.equipo))].map(e => ps.filter(p => p.equipo === e));
+  const foco = document.activeElement?.id;
+  panel.innerHTML = `<section class="qrs"><h2>${f === 'inscripcion' ? 'Escanea y apúntate' : f === 'votacion' ? 'Vota desde tu móvil' : '¡Gracias por votar!'}</h2>
+    ${qr(base)}<b class="url">${esc(base.replace(/^https?:\/\//, ''))}</b><p>Funciona desde cualquier wifi o con datos.</p></section>
+  <section class="der"><div class="gran">${f === 'inscripcion' ? `<strong>${ps.length}</strong><span>${ps.length === 1 ? 'participante' : 'participantes'}<br>${uds(eqs.length * 2, 'plato', 'platos')}</span>` : `<strong>${votos}</strong><span>de ${ps.length} ya han votado</span>`}${DIBUJO.tapa}${DIBUJO.postre}</div>
+    <div class="gente">${eqs.map(g => { const h = g.map(p => `<button id="p${p.id}" data-p="${p.id}" class="${f === 'inscripcion' ? '' : p.votado ? 'hecho' : 'falta'}" title="Opciones de ${esc(p.nombre)}">${f !== 'inscripcion' && p.votado ? hecho : ''}${esc(p.nombre)}</button>`).join(''); return g[0].grupo ? `<span class="junto">${h}${g.length === 1 ? '<em>grupo</em>' : ''}</span>` : h; }).join('') || '<p>Todavía no se ha apuntado nadie. Los nombres irán saliendo aquí.</p>'}</div>
+    <div class="botones">${f === 'inscripcion' ? `<button class="si" id="a-votar" ${eqs.length < 2 ? 'disabled' : ''}>Empezar la votación</button><button id="a-alta">Añadir participante</button>` : ''}
+      ${f === 'votacion' ? `<button class="si" id="a-cerrar" ${votos ? '' : 'disabled'}>Cerrar votación y ver resultados</button><button class="sec" id="a-inscripcion">Volver a inscripción</button>` : ''}
+      ${f === 'resultados' ? '<button class="si" id="a-deck">Abrir la presentación</button><button class="sec" id="a-reabrir">Reabrir la votación</button>' : ''}
+      <button class="sec" id="a-ajustes">Ajustes</button></div>
+    ${f === 'votacion' ? `<div class="muro">${eqs.flatMap(g => g[0].platos).sort((x, y) => x.id < y.id ? -1 : 1).map(d => `<figure>${imagen(d)}<figcaption>${esc(d.nombre)}</figcaption></figure>`).join('')}</div>` : ''}</section>`;
+  if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
+}
+
+// ---- dialogos ----
+function dialogo(html, clase = '') { ponerGrupos = null; dlg.className = clase; dlg.innerHTML = `<div class="caja">${html}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+function preguntar(titulo, texto, boton, alAceptar) {
+  dialogo(`<h2>${esc(titulo)}</h2><p>${esc(texto)}</p><p class="error" role="alert"></p><button class="si" id="ok">${esc(boton)}</button><button class="no" id="nok">Cancelar</button>`);
+  $('#nok').onclick = () => dlg.close();
+  $('#ok').onclick = async () => { try { await alAceptar(); dlg.close(); } catch (e) { $('.error', dlg).textContent = e.message; } };
+}
+function persona(p) {
+  const enlace = `${base}#soy=${p.token}`;
+  dialogo(`<h2>${esc(p.nombre)}</h2>${p.grupo ? `<p>${p.con ? `En grupo con ${esc(p.con)}` : 'Con grupo propio, sin nadie más todavía'}.</p>` : ''}${qr(enlace)}<p>QR personal: sirve para entrar como ${esc(p.nombre)} desde cualquier móvil${v.fase === 'votacion' ? ' y votar' : ''}.</p>
+    ${v.fase === 'votacion' ? '<button class="si" id="v">Votar en esta pantalla</button>' : ''}<button id="e" class="no">Editar datos y platos</button><button id="q" class="no">Quitar del concurso</button><button id="x" class="no">Cerrar</button>`);
+  $('#x').onclick = () => dlg.close();
+  $('#e').onclick = () => {
+    dialogo('<h2>Editar participante</h2><div id="f"></div>');
+    ponerGrupos = ficha($('#f'), { valor: p, grupos: v.grupos, boton: 'Guardar', cancelar: () => dlg.close(), async enviar(d) { await mandar('editar', { ...d, id: p.id }); dlg.close(); } });
+  };
+  $('#q').onclick = () => preguntar(`¿Quitar a ${p.nombre}?`, p.con ? `Se borra su voto. Los 2 platos se quedan con ${p.con}.` : 'Se borran sus 2 platos y su voto. No se puede deshacer.', 'Quitar', () => mandar('quitar', { id: p.id }));
+  if ($('#v')) $('#v').onclick = () => {
+    dlg.className = 'marco';
+    dlg.innerHTML = `<iframe src="./?embed=1#soy=${encodeURIComponent(p.token)}" title="Votación"></iframe><button class="si">Cerrar</button>`;
+    $('button', dlg).onclick = () => dlg.close();
+  };
+}
+function ajustes() {
+  dialogo(`<h2>Ajustes</h2><h3>Premios especiales</h3><div>${Object.entries(PREMIO).map(([k, x]) => `<label class="tic"><input type="checkbox" id="s-${k}" value="${k}" ${v.premios.includes(k) ? 'checked' : ''} ${v.fase === 'inscripcion' ? '' : 'disabled'}>${x.t}</label>`).join('')}</div>
+    ${v.fase === 'inscripcion' ? '' : '<p>Solo se pueden cambiar durante la inscripción.</p>'}
+    <p class="error" role="alert"></p>${v.fase === 'inscripcion' ? '<button class="si" id="ok">Guardar</button>' : ''}<button class="no" id="x">Cerrar</button><button class="no" id="r">Empezar un concurso nuevo</button>`);
+  $('#x').onclick = () => dlg.close();
+  if ($('#ok')) $('#ok').onclick = async () => { try { await mandar('premios', { premios: [...dlg.querySelectorAll('.tic input:checked')].map(i => i.value) }); dlg.close(); } catch (e) { $('.error', dlg).textContent = e.message; } };
+  $('#r').onclick = () => preguntar('¿Empezar un concurso nuevo?', 'Se vacían los participantes, los platos y los votos, y todos tendrán que volver a apuntarse.', 'Vaciar y empezar', () => mandar('reiniciar', {}));
+}
+const fase = f => mandar('fase', { fase: f });
+panel.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) return persona(v.participantes.find(p => p.id === b.dataset.p));
+  const faltan = v.participantes.filter(p => !p.votado).map(p => p.nombre);
+  ({
+    'a-votar': () => preguntar('¿Empezar la votación?', `Hay ${v.participantes.length} participantes. Se cierra la inscripción y los móviles pasan a votar.`, 'Empezar', () => fase('votacion')),
+    'a-alta': () => { dialogo('<h2>Añadir participante</h2><div id="f"></div>'); ponerGrupos = ficha($('#f'), { grupos: v.grupos, boton: 'Añadir', cancelar: () => dlg.close(), async enviar(d) { await mandar('alta', d); dlg.close(); } }); },
+    'a-cerrar': () => preguntar(faltan.length ? `${faltan.length === 1 ? 'Falta 1' : `Faltan ${faltan.length}`} por votar` : 'Ya han votado todos', faltan.length ? `Si cierras ahora, no contará el voto de: ${faltan.join(', ')}.` : 'Se cierra la votación y empieza la presentación.', 'Cerrar y ver resultados', async () => { pantalla(); await fase('resultados'); n = 0; abrirDeck(); }),
+    'a-inscripcion': () => preguntar('¿Volver a inscripción?', 'Los votos se conservan, pero si se añaden platos cada persona tendrá que colocarlos y volver a enviar su voto.', 'Volver', () => fase('inscripcion')),
+    'a-reabrir': () => preguntar('¿Reabrir la votación?', 'Los votos ya enviados se conservan y se podrán cambiar.', 'Reabrir', () => fase('votacion')),
+    'a-deck': () => { pantalla(); abrirDeck(); },
+    'a-ajustes': ajustes,
+  })[b.id]?.();
+});
+
+// ---- presentacion ----
+const pantalla = () => { document.documentElement.requestFullscreen?.().catch(() => {}); };
+const num = x => String(x).replace('.', ',');
+const pts = (d, parejo) => parejo ? uds(d.puntos, 'punto', 'puntos') : `${num(d.media)} puntos de media`;
+const pieza = (d, parejo, oro) => `<div class="pieza ${oro ? 'oro' : ''}">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}, ${pts(d, parejo)}</p></div>`;
+const tam = l => l.length > 6 ? 'muchos' : l.length > 1 ? 'varios' : '';
+const lugar = (l, parejo, oro) => `<div class="lugar ${tam(l)}">${l.map(d => pieza(d, parejo, oro)).join('')}</div>`;
+// Reparte en paginas parecidas de como mucho k filas.
+const trozos = (l, k) => { const t = Math.ceil(l.length / k), m = Math.ceil(l.length / t); return Array.from({ length: t }, (_, i) => l.slice(i * m, i * m + m)); };
+// Los totales se ensenan si cuentan la misma historia que la media, que es la que decide.
+const totales = x => ({ ...x, parejo: x.parejo || x.filas.every((d, i, l) => !i || (l[i - 1].pos === d.pos ? l[i - 1].puntos === d.puntos : l[i - 1].puntos >= d.puntos && (l[i - 1].puntos > d.puntos || l[i - 1].media === d.media))) });
+const confeti = () => `<div class="conf">${Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffc93c', '#ff9dbd', '#fff', '#d3122f', '#7fd6a6'][i % 5]};animation-duration:${3 + (i * 7 % 30) / 10}s;animation-delay:-${(i * 13 % 60) / 10}s"></i>`).join('')}</div>`;
+const tabla = (l, x) => { const max = Math.max(...x.filas.map(d => d.media)) || 1; return `<ol class="tabla">${l.map(d => `<li class="${d.pos === 1 ? 'top' : ''}"><span class="pos">${d.pos}.º</span>${imagen(d)}<span><span class="n">${esc(d.nombre)}</span><small>${esc(d.autor)}</small></span><span class="via"><i style="width:${d.media / max * 100}%"></i></span><span>${x.parejo ? uds(d.puntos, 'punto', 'puntos') : num(d.media) + ' de media'}</span></li>`).join('')}</ol>`; };
+
+function montar(r) {
+  const s = [], di = (c, h) => s.push({ c, h }), cats = ['tapa', 'postre'].filter(c => r.cats[c].filas.length);
+  const total = cats.reduce((a, c) => a + r.cats[c].filas.length, 0);
+  di('', `<div class="par">${DIBUJO.tapa}${DIBUJO.postre}</div><h2>Y los ganadores son…</h2><p>Concurso de tapas y postres</p>`);
+  di('', `<h3>Lo que hemos comido y votado</h3><div class="cifras"><div><b>${r.participantes}</b><span>participantes</span></div><div><b>${total}</b><span>platos</span></div><div><b>${r.votantes}</b><span>${r.votantes === 1 ? 'votante' : 'votantes'}</span></div></div>`);
+  const pr = r.premios.filter(x => x.filas.length);
+  if (pr.length) di('premio', `<h2>Premios especiales</h2><p>${pr.map(x => PREMIO[x.k].t).join(', ')}. Cada persona ha elegido su podio: 3 puntos al primero, 2 al segundo y 1 al tercero.</p>`);
+  for (const y of pr) {
+    const k = y.k, x = totales(y);
+    const g = x.filas.filter(d => d.pos === 1), otros = x.filas.filter(d => d.pos > 1 && d.pos <= 3).slice(0, 3);
+    di('premio', `${confeti()}<h3>${PREMIO[k].t}${g.length > 1 ? ' (empate)' : ''}</h3>${lugar(g, x.parejo, true)}${otros.length ? `<div class="sigue">${otros.map(d => `<span>${d.pos}.º ${esc(d.nombre)} (${esc(d.autor)})</span>`).join('')}</div>` : ''}`);
+  }
+  for (const c of cats) {
+    const x = totales(r.cats[c]), N = x.filas.length, q = p => x.filas.filter(d => d.pos === p);
+    di(c, `<div class="par">${DIBUJO[c]}</div><h2>${CAT[c].varios}</h2><p>${N === 1 ? 'Un solo plato en esta categoría.' : `Compiten ${N} platos. El primero de cada lista suma ${N} puntos, el segundo ${N - 1}, y así hasta el último.`}${x.parejo ? '' : ' Cuenta la media por voto, porque nadie vota sus platos y no todos reciben los mismos votos.'}</p>`);
+    for (const l of trozos(x.filas.filter(d => d.pos > 3), 8).reverse()) di(c, `<h3>${l[0].pos === l[l.length - 1].pos ? `En el puesto ${l[0].pos}` : `Del puesto ${l[l.length - 1].pos} al ${l[0].pos}`}</h3>${tabla(l, x)}`);
+    for (const p of [3, 2]) if (q(p).length) di(c, `<h3>${p === 3 ? 'Tercer puesto' : 'Segundo puesto'}${q(p).length > 1 ? ' (empate)' : ''}</h3>${lugar(q(p), x.parejo)}`);
+    const g = q(1);
+    di(c, `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">${g.length > 1 ? '¡Empate en lo más alto!' : c === 'tapa' ? '¡La mejor tapa!' : '¡El mejor postre!'}</h2>${lugar(g, x.parejo, true)}`);
+    if (N > 1) trozos(x.filas, 8).forEach((l, i, t) => di(c, `<h3>Clasificación de ${CAT[c].varios.toLowerCase()}${t.length > 1 ? ` (${i + 1} de ${t.length})` : ''}</h3>${tabla(l, x)}`));
+  }
+  const fin = cats.flatMap(c => r.cats[c].filas.filter(d => d.pos === 1));
+  di('', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${CAT[d.cat].uno} de ${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
+  return s;
+}
+function ver(i) {
+  if (!dias.length) return;
+  n = Math.max(0, Math.min(dias.length - 1, i));
+  deck.innerHTML = `<div class="dia ${dias[n].c}">${dias[n].h}</div><nav class="mando"><button data-m="-1" aria-label="Anterior" ${n ? '' : 'disabled'}>◀</button><span>${n + 1} / ${dias.length}</span><button data-m="1" aria-label="Siguiente" ${n < dias.length - 1 ? '' : 'disabled'}>▶</button><button data-m="p">Pantalla completa</button><button data-m="x">Salir</button></nav>`;
+}
+function abrirDeck() { deck.hidden = false; ver(n); mover(); }
+function cerrarDeck() { deck.hidden = true; if (document.fullscreenElement) document.exitFullscreen(); }
+let quieto;
+function mover() { deck.classList.remove('quieto'); clearTimeout(quieto); quieto = setTimeout(() => deck.classList.add('quieto'), 3500); }
+deck.addEventListener('pointermove', mover);
+let toque = null;
+deck.addEventListener('pointerdown', e => { toque = e.clientX; });
+deck.addEventListener('click', e => {
+  mover();
+  const m = e.target.closest('button')?.dataset.m;
+  if (m === 'x') return cerrarDeck();
+  if (m === 'p') return document.fullscreenElement ? document.exitFullscreen() : pantalla();
+  if (m) return ver(n + +m);
+  if (e.target.closest('.mando')) return;
+  const dx = e.clientX - (toque ?? e.clientX);
+  ver(n + (Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : e.clientX < innerWidth / 4 ? -1 : 1));
+});
+addEventListener('keydown', e => {
+  if (deck.hidden || dlg.open) return;
+  const k = e.key, a = { ArrowRight: n + 1, ArrowDown: n + 1, PageDown: n + 1, ' ': n + 1, Enter: n + 1, ArrowLeft: n - 1, ArrowUp: n - 1, PageUp: n - 1, Backspace: n - 1, Home: 0, End: dias.length - 1 }[k];
+  if (a != null) { e.preventDefault(); return ver(a); }
+  if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : pantalla();
+  if (k === 'Escape') cerrarDeck();
+});
+}</script></body></html>

@@ -12,8 +12,7 @@ body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:cl
 .qrs{background:#fff;border-radius:28px;padding:22px;display:grid;gap:12px;text-align:center;justify-items:center}
 .qrs h2{font-size:clamp(24px,2.2vw,42px)}
 .qrs>.qr{width:min(100%,46vh);margin:-14px 0}
-.qrs b.url{overflow-wrap:anywhere;font-size:1.1em}
-.der{color:#fff;display:grid;gap:2.2vh;align-content:start}
+.der{color:#fff}.dentro{display:grid;gap:2.2vh;align-content:start}
 .gran{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .gran strong{font:400 clamp(60px,8vw,150px)/.9 'Lilita One',sans-serif;color:var(--amarillo)}
 .gran span{font:400 clamp(24px,2.6vw,48px)/1.05 'Lilita One',sans-serif;flex:1 1 200px}
@@ -31,16 +30,50 @@ body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:cl
 .muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,9.5vw,190px),1fr));gap:12px}
 .muro figure{margin:0;background:#fff;color:var(--tinta);border-radius:16px;overflow:hidden}
 .muro .plato{aspect-ratio:4/3}.muro figcaption{padding:6px 10px 8px;font-weight:900;font-size:.85em;line-height:1.2;overflow-wrap:anywhere}
+/* En horizontal todo cabe en la pantalla: el QR ocupa el alto que queda y la derecha se encoge si hace falta (encajar). */
+@media(orientation:landscape){
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);font-size:clamp(13px,min(1.25vw,2.2vh),26px)}
+.luces{height:min(92px,9.5vh)}
+.barra{gap:8px 1vw}.barra h1{font-size:min(3vw,5.6vh)}.barra button{font-size:.92em;padding:4px 1.1vw;min-height:0;height:2.7em}.fases li{padding:4px 1.1vw}
+#panel{height:100%;min-height:0;padding:2vh 3vw 4.5vh;grid-template-rows:minmax(0,1fr)}
+#panel>.qrs{max-height:100%;grid-template-rows:auto minmax(0,1fr);gap:1.2vh;padding:2.2vh 1.4vw}
+#panel>.qrs h2{font-size:min(2.2vw,4vh)}
+#panel>.qrs>.qr{width:100%;height:100%;max-height:64vh;min-height:0;margin:0}
+.der{height:100%;overflow:auto;scrollbar-width:none}
+.dentro{display:grid;gap:2.2vh;align-content:start}
+.gran strong{font-size:min(8vw,14vh)}.gran span{font-size:min(2.6vw,4.6vh)}
+}
 dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%);margin:auto}
 .caja label.tic{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:700}.tic input{width:22px;height:22px}
 #d.marco{width:min(480px,94vw);padding:0;overflow:hidden}#d iframe{border:0;width:100%;height:78vh;display:block}#d.marco button{border-radius:0;width:100%}
+.barra button{background:var(--vino);color:#fff}
+.pase{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:900}
+.pase .tipo{color:var(--tinta);min-width:300px}.pase .tipo span{background:#fff;padding:0 16px}
+.pase select{font:inherit;color:var(--tinta);min-height:48px;border-radius:12px;border:0;padding:0 12px;background:#fff}
+#cuenta{position:fixed;inset:0;z-index:30;background:var(--verde);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:3vh;padding:4vh 5vw}
+#cuenta button{color:var(--tinta)}#cuenta h2{font-size:min(7vw,12vh)}#cuenta p{font-size:min(2.6vw,4.6vh);font-weight:900}
+#cuenta b{font:400 min(34vw,46vh)/1 'Lilita One',sans-serif;color:var(--amarillo);animation:late .9s ease-out}
+@keyframes late{from{transform:scale(1.35)}}
+/* pase de fotos */
+#pasa{position:fixed;inset:0;z-index:15;background:var(--rojo);color:#fff;display:grid;grid-template-columns:58vw 1fr;overflow:hidden}#pasa[hidden]{display:none}
+.fotos{position:relative;overflow:hidden}.fotos .plato{position:absolute;inset:0;animation:entra .9s ease-out}
+@keyframes entra{from{opacity:0}}
+.info{display:grid;grid-template-rows:1fr auto;gap:3vh;padding:6vh 3vw 6vh;min-width:0;min-height:0}
+.rotulo{align-self:center;min-width:0}.rotulo h2{font-size:min(4.6vw,8.4vh);line-height:1.05;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.rotulo p{font-size:min(2.4vw,4.4vh);font-weight:900;color:var(--amarillo);margin:2vh 0 0;overflow-wrap:anywhere}
+.voto{background:#fff;color:var(--tinta);border-radius:3vh;padding:2.4vh 1.6vw;display:grid;grid-template-columns:min(12vw,22vh) 1fr;gap:1.4vw;align-items:center}
+.voto h3{font-size:min(2vw,3.8vh)}.voto p{font-size:min(1.4vw,2.6vh);font-weight:700;margin:.8vh 0 0;overflow-wrap:anywhere}
+#pasa>button{position:absolute;right:2vw;top:2vh;background:var(--vino);color:#fff;transition:opacity .4s}#pasa.quieto>button:not(:focus-visible){opacity:0}#pasa.quieto{cursor:none}
+@media(orientation:portrait){#pasa{grid-template-columns:1fr;grid-template-rows:52vh 1fr}.voto{grid-template-columns:22vw 1fr}.rotulo h2{font-size:8vw}.rotulo p,.voto h3{font-size:5vw}.voto p{font-size:3.6vw}}
 /* presentacion */
+.dia.tapado>:is(.lugar,.sigue,.conf){visibility:hidden}
+.dia.tapado::after{content:'?';position:absolute;inset:14cqh 0 0;display:grid;place-items:center;font:400 52cqh/1 'Lilita One',sans-serif;animation:nervio .28s infinite alternate ease-in-out}
+@keyframes nervio{from{transform:rotate(-4deg) scale(.96)}to{transform:rotate(4deg) scale(1.05)}}
 #deck{position:fixed;inset:0;z-index:20;background:var(--rojo);color:#fff;overflow:hidden;container-type:size}
 #deck .dia{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:3cqh;padding:9cqh 7cqw 11cqh;animation:entra .45s ease-out}
 @keyframes entra{from{transform:translateX(6cqw);opacity:0}}
 #deck h2{font-size:min(9cqw,17cqh)}#deck h3{font-size:min(4.4cqw,8cqh)}
 #deck p{font-size:min(2.4cqw,4.6cqh);font-weight:700;max-width:34em;text-wrap:balance}
-.dia.tapa{background:var(--verde)}.dia.postre{background:var(--rosa);color:var(--tinta)}.dia.premio{background:var(--amarillo);color:var(--tinta)}
+.dia.total{background:var(--verde)}.dia.premio{background:var(--amarillo);color:var(--tinta)}
 .dia .par{display:flex;gap:5cqw;justify-content:center}.dia .par svg{height:34cqh;width:auto}
 .cifras{display:flex;gap:7cqw}.cifras b{display:block;font:400 min(15cqw,30cqh)/1 'Lilita One',sans-serif;color:var(--amarillo)}
 .cifras span{font-size:min(2.6cqw,5cqh);font-weight:900}
@@ -59,7 +92,9 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 .tabla small{color:inherit;font-size:.78em;display:block}
 .tabla .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.1em}
 .via{height:2.6cqh;border-radius:9cqh;background:#0003}.via i{display:block;height:100%;border-radius:9cqh;background:#fff}
-.tabla .top .via i{background:var(--amarillo)}.postre .tabla .top .via i{background:var(--rojo)}
+.tabla .top .via i{background:var(--amarillo)}
+.ritmo{position:absolute;z-index:4;left:0;bottom:0;height:.8cqh;width:100%;background:var(--amarillo);transform-origin:left;animation:ritmo linear both}.premio~.ritmo{background:var(--rojo)}
+@keyframes ritmo{from{transform:scaleX(0)}}
 .mando{position:absolute;z-index:3;inset:auto 0 0;display:flex;gap:10px;align-items:center;justify-content:center;padding:1.4cqh 2cqw}
 .mando button{background:#3a0710;color:#fff;min-width:56px;min-height:44px;font-size:17px;padding:6px 16px}
 .mando span{font-weight:900;font-size:17px;background:#3a0710;color:#fff;border-radius:12px;padding:8px 14px}
@@ -68,25 +103,29 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .conf i{position:absolute;top:-6cqh;width:1.3cqw;height:2.6cqh;animation:cae linear infinite}
 @keyframes cae{to{transform:translate(4cqw,112cqh) rotate(900deg)}}
-@media(max-width:760px){body{display:block}#panel{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.fases li{padding:5px 11px;font-size:14px}.tabla li{grid-template-columns:8cqw 1fr 24cqw}.tabla .plato,.tabla .via{display:none}.sigue{flex-wrap:wrap}}
+@media(max-width:760px) and (orientation:portrait){body{display:block}#panel{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.fases li{padding:5px 11px;font-size:14px}.tabla li{grid-template-columns:8cqw 1fr 24cqw}.tabla .plato,.tabla .via{display:none}.sigue{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
 </style></head><body>
 <div class="luces"></div>
-<div class="barra"><h1>Concurso de tapas y postres</h1><ol class="fases"><li data-f="inscripcion">Inscripción</li><li data-f="votacion">Votación</li><li data-f="resultados">Resultados</li></ol></div>
+<div class="barra"><h1>Concurso de tapas y postres</h1><ol class="fases"><li data-f="inscripcion">Inscripción</li><li data-f="votacion">Votación</li><li data-f="resultados">Resultados</li></ol><button id="son">Activar sonido</button><button id="lleno" hidden>Pantalla completa</button></div>
 <main id="panel"><p style="color:#fff">Conectando…</p></main>
 <dialog id="d"></dialog>
 <div id="deck" class="quieto" hidden></div>
-<script src="config.js"></script><script src="comun.js"></script>
+<div id="pasa" hidden></div>
+<div id="cuenta" role="alertdialog" aria-label="Cuenta atrás" hidden></div>
+<script src="config.js"></script><script src="comun.js"></script><script src="musica.js"></script>
 <script>{
 // La clave llega una vez en el enlace (#clave=...), se recuerda en este navegador y se quita de la barra.
 const enlace = /^#clave=([0-9a-f]{32})$/.exec(location.hash)?.[1];
 if (enlace) { guarda.poner('clave-tele', enlace); history.replaceState(null, '', location.pathname); }
 const llave = enlace || guarda.leer('clave-tele') || '';
-const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: a === 'alta' ? { ...d, token: aleatorio() } : d }); reconectar(); };
+const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: d }); reconectar(); };
 const base = new URL('./', location.href).href;
 const panel = $('#panel'), dlg = $('#d'), deck = $('#deck');
 let ponerGrupos = null, v = null, dias = [], n = 0, huella = '';
-const uds = (x, uno, varios) => `${x} ${x === 1 ? uno : varios}`;
+// Como se pasa la presentacion; se recuerda en este navegador.
+const pase = { auto: false, seg: 8, ...guarda.leer('pase') };
+const ponerPase = x => { Object.assign(pase, x); guarda.poner('pase', pase); if (v) pintar(); if (!deck.hidden) ver(n); };
 const hecho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 6L20 5"/></svg>';
 
 const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_version: version }), x => {
@@ -95,6 +134,8 @@ const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_versi
   const h = JSON.stringify(v.resultados);
   if (h !== huella) { huella = h; dias = v.resultados ? montar(v.resultados) : []; n = Math.min(n, Math.max(0, dias.length - 1)); if (!v.resultados) cerrarDeck(); else if (!deck.hidden) ver(n); }
   pintar();
+  refrescarPasa();
+  vigilar();
 }, () => { panel.innerHTML = '<div class="qrs"><h2>Falta la clave</h2><p>Abre esta página con el enlace completo de la tele, el que termina en #clave=…</p></div>'; });
 
 function pintar() {
@@ -102,16 +143,28 @@ function pintar() {
   const ps = v.participantes, votos = ps.filter(p => p.votado).length, f = v.fase, eqs = [...new Set(ps.map(p => p.equipo))].map(e => ps.filter(p => p.equipo === e));
   const foco = document.activeElement?.id;
   panel.innerHTML = `<section class="qrs"><h2>${f === 'inscripcion' ? 'Escanea y apúntate' : f === 'votacion' ? 'Vota desde tu móvil' : '¡Gracias por votar!'}</h2>
-    ${qr(base)}<b class="url">${esc(base.replace(/^https?:\/\//, ''))}</b><p>Funciona desde cualquier wifi o con datos.</p></section>
-  <section class="der"><div class="gran">${f === 'inscripcion' ? `<strong>${ps.length}</strong><span>${ps.length === 1 ? 'participante' : 'participantes'}<br>${uds(eqs.length * 2, 'plato', 'platos')}</span>` : `<strong>${votos}</strong><span>de ${ps.length} ya han votado</span>`}${DIBUJO.tapa}${DIBUJO.postre}</div>
+    ${qr(base)}</section>
+  <section class="der"><div class="dentro"><div class="gran">${f === 'inscripcion' ? `<strong>${ps.length}</strong><span>${ps.length === 1 ? 'participante' : 'participantes'}<br>${uds(eqs.reduce((a, g) => a + g[0].platos.length, 0), 'plato', 'platos')}</span>` : `<strong>${votos}</strong><span>de ${ps.length} ya han votado</span>`}${DIBUJO.tapa}${DIBUJO.postre}</div>
     <div class="gente">${eqs.map(g => { const h = g.map(p => `<button id="p${p.id}" data-p="${p.id}" class="${f === 'inscripcion' ? '' : p.votado ? 'hecho' : 'falta'}" title="Opciones de ${esc(p.nombre)}">${f !== 'inscripcion' && p.votado ? hecho : ''}${esc(p.nombre)}</button>`).join(''); return g[0].grupo ? `<span class="junto">${h}${g.length === 1 ? '<em>grupo</em>' : ''}</span>` : h; }).join('') || '<p>Todavía no se ha apuntado nadie. Los nombres irán saliendo aquí.</p>'}</div>
-    <div class="botones">${f === 'inscripcion' ? `<button class="si" id="a-votar" ${eqs.length < 2 ? 'disabled' : ''}>Empezar la votación</button><button id="a-alta">Añadir participante</button>` : ''}
-      ${f === 'votacion' ? `<button class="si" id="a-cerrar" ${votos ? '' : 'disabled'}>Cerrar votación y ver resultados</button><button class="sec" id="a-inscripcion">Volver a inscripción</button>` : ''}
-      ${f === 'resultados' ? '<button class="si" id="a-deck">Abrir la presentación</button><button class="sec" id="a-reabrir">Reabrir la votación</button>' : ''}
+    <div class="botones">${f === 'inscripcion' ? `<button class="si" id="a-votar" ${eqs.length < 2 ? 'disabled' : ''}>Empezar la votación</button>` : ''}
+      ${f === 'votacion' ? `<button class="si" id="a-cerrar" ${votos ? '' : 'disabled'}>Cerrar votación y ver resultados</button><button id="a-pasa">Ver platos en grande</button><button class="sec" id="a-inscripcion">Volver a inscripción</button>` : ''}
+      ${f === 'resultados' ? '<button class="si" id="a-deck">Abrir la presentación</button><button class="sec" id="a-reabrir">Reabrir la votación</button>' : ''}${f === 'resultados' && !v.acabado ? '<button class="sec" id="a-moviles">Enviar resultados a los móviles</button>' : ''}
       <button class="sec" id="a-ajustes">Ajustes</button></div>
-    ${f === 'votacion' ? `<div class="muro">${eqs.flatMap(g => g[0].platos).sort((x, y) => x.id < y.id ? -1 : 1).map(d => `<figure>${imagen(d)}<figcaption>${esc(d.nombre)}</figcaption></figure>`).join('')}</div>` : ''}</section>`;
+    ${f === 'inscripcion' ? '' : `<div class="pase"><span>Presentación:</span><div class="tipo" role="radiogroup" aria-label="Presentación">${[[false, 'Manual'], [true, 'Automática']].map(([a, t]) => `<label><input type="radio" id="pase-${a}" name="pase" value="${a}" ${pase.auto === a ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${pase.auto ? `<select id="pase-seg" aria-label="Segundos por diapositiva">${[5, 8, 12, 20].map(s => `<option value="${s}" ${s === pase.seg ? 'selected' : ''}>${s} segundos cada una</option>`).join('')}</select>` : ''}</div>`}
+    ${f === 'votacion' ? `<div class="muro">${eqs.flatMap(g => g[0].platos).sort((x, y) => x.id < y.id ? -1 : 1).map(d => `<figure>${imagen(d)}<figcaption>${esc(d.nombre)}</figcaption></figure>`).join('')}</div>` : ''}</div></section>`;
+  encajar();
   if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
 }
+
+// Encoge la columna derecha hasta que quepa sin desplazarse.
+function encajar() {
+  const der = $('.der'), den = $('.dentro');
+  if (!den) return;
+  den.style.zoom = 1;
+  if (matchMedia('(orientation:landscape)').matches) for (let z = .95; z > .44 && der.scrollHeight > der.clientHeight + 1; z -= .05) den.style.zoom = z;
+}
+addEventListener('resize', encajar);
+document.fonts?.ready.then(encajar);
 
 // ---- dialogos ----
 function dialogo(html, clase = '') { ponerGrupos = null; dlg.className = clase; dlg.innerHTML = `<div class="caja">${html}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
@@ -129,7 +182,7 @@ function persona(p) {
     dialogo('<h2>Editar participante</h2><div id="f"></div>');
     ponerGrupos = ficha($('#f'), { valor: p, grupos: v.grupos, boton: 'Guardar', cancelar: () => dlg.close(), async enviar(d) { await mandar('editar', { ...d, id: p.id }); dlg.close(); } });
   };
-  $('#q').onclick = () => preguntar(`¿Quitar a ${p.nombre}?`, p.con ? `Se borra su voto. Los 2 platos se quedan con ${p.con}.` : 'Se borran sus 2 platos y su voto. No se puede deshacer.', 'Quitar', () => mandar('quitar', { id: p.id }));
+  $('#q').onclick = () => preguntar(`¿Quitar a ${p.nombre}?`, p.con ? `Se borra su voto. Los platos se quedan con ${p.con}.` : 'Se borran sus platos y su voto. No se puede deshacer.', 'Quitar', () => mandar('quitar', { id: p.id }));
   if ($('#v')) $('#v').onclick = () => {
     dlg.className = 'marco';
     dlg.innerHTML = `<iframe src="./?embed=1#soy=${encodeURIComponent(p.token)}" title="Votación"></iframe><button class="si">Cerrar</button>`;
@@ -137,75 +190,176 @@ function persona(p) {
   };
 }
 function ajustes() {
-  dialogo(`<h2>Ajustes</h2><h3>Premios especiales</h3><div>${Object.entries(PREMIO).map(([k, x]) => `<label class="tic"><input type="checkbox" id="s-${k}" value="${k}" ${v.premios.includes(k) ? 'checked' : ''} ${v.fase === 'inscripcion' ? '' : 'disabled'}>${x.t}</label>`).join('')}</div>
+  dialogo(`<h2>Ajustes</h2><h3>Qué se vota</h3><p>El total suma los puntos de todo lo que esté marcado.</p><div>${Object.entries(PREMIO).map(([k, x]) => `<label class="tic"><input type="checkbox" id="s-${k}" value="${k}" ${v.premios.includes(k) ? 'checked' : ''} ${v.fase === 'inscripcion' ? '' : 'disabled'}>${x.t}</label>`).join('')}</div>
     ${v.fase === 'inscripcion' ? '' : '<p>Solo se pueden cambiar durante la inscripción.</p>'}
-    <p class="error" role="alert"></p>${v.fase === 'inscripcion' ? '<button class="si" id="ok">Guardar</button>' : ''}<button class="no" id="x">Cerrar</button><button class="no" id="r">Empezar un concurso nuevo</button>`);
+    <p class="error" role="alert"></p>${v.fase === 'inscripcion' ? '<button class="si" id="ok">Guardar</button>' : ''}<button class="no" id="x">Cerrar</button><button class="no" id="r">Empezar un concurso nuevo</button><p><small>Redoble: «Assorted Rimshots», de Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 3.0</a>, recortado.</small></p>`);
   $('#x').onclick = () => dlg.close();
   if ($('#ok')) $('#ok').onclick = async () => { try { await mandar('premios', { premios: [...dlg.querySelectorAll('.tic input:checked')].map(i => i.value) }); dlg.close(); } catch (e) { $('.error', dlg).textContent = e.message; } };
   $('#r').onclick = () => preguntar('¿Empezar un concurso nuevo?', 'Se vacían los participantes, los platos y los votos, y todos tendrán que volver a apuntarse.', 'Vaciar y empezar', () => mandar('reiniciar', {}));
 }
 const fase = f => mandar('fase', { fase: f });
+panel.addEventListener('change', e => {
+  if (e.target.name === 'pase') ponerPase({ auto: e.target.value === 'true' });
+  if (e.target.id === 'pase-seg') ponerPase({ seg: +e.target.value });
+});
 panel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.p) return persona(v.participantes.find(p => p.id === b.dataset.p));
   const faltan = v.participantes.filter(p => !p.votado).map(p => p.nombre);
   ({
-    'a-votar': () => preguntar('¿Empezar la votación?', `Hay ${v.participantes.length} participantes. Se cierra la inscripción y los móviles pasan a votar.`, 'Empezar', () => fase('votacion')),
-    'a-alta': () => { dialogo('<h2>Añadir participante</h2><div id="f"></div>'); ponerGrupos = ficha($('#f'), { grupos: v.grupos, boton: 'Añadir', cancelar: () => dlg.close(), async enviar(d) { await mandar('alta', d); dlg.close(); } }); },
-    'a-cerrar': () => preguntar(faltan.length ? `${faltan.length === 1 ? 'Falta 1' : `Faltan ${faltan.length}`} por votar` : 'Ya han votado todos', faltan.length ? `Si cierras ahora, no contará el voto de: ${faltan.join(', ')}.` : 'Se cierra la votación y empieza la presentación.', 'Cerrar y ver resultados', async () => { pantalla(); await fase('resultados'); n = 0; abrirDeck(); }),
+    'a-votar': () => preguntar('¿Empezar la votación?', `Hay ${v.participantes.length} participantes. Se cierra la inscripción y los móviles pasan a votar.`, 'Empezar', async () => { await fase('votacion'); abrirPasa(); }),
+    'a-cerrar': () => preguntar(faltan.length ? `${faltan.length === 1 ? 'Falta 1' : `Faltan ${faltan.length}`} por votar` : 'Ya han votado todos', faltan.length ? `Si cierras ahora, no contará el voto de: ${faltan.join(', ')}.` : 'Se cierra la votación y empieza la presentación.', 'Cerrar y ver resultados', async () => { pantalla(); await verResultados(); }),
     'a-inscripcion': () => preguntar('¿Volver a inscripción?', 'Los votos se conservan, pero si se añaden platos cada persona tendrá que colocarlos y volver a enviar su voto.', 'Volver', () => fase('inscripcion')),
     'a-reabrir': () => preguntar('¿Reabrir la votación?', 'Los votos ya enviados se conservan y se podrán cambiar.', 'Reabrir', () => fase('votacion')),
-    'a-deck': () => { pantalla(); abrirDeck(); },
+    'a-deck': () => { pantalla(); if (n >= dias.length - 1) n = 0; abrirDeck(); },
+    'a-moviles': () => preguntar('¿Enviar los resultados a los móviles?', 'Cada persona verá en qué puesto han quedado sus platos. Al terminar la presentación se envían solos.', 'Enviar', () => mandar('acabado', {})),
+    'a-pasa': abrirPasa,
     'a-ajustes': ajustes,
   })[b.id]?.();
 });
 
 // ---- presentacion ----
-const pantalla = () => { document.documentElement.requestFullscreen?.().catch(() => {}); };
-const num = x => String(x).replace('.', ',');
-const pts = (d, parejo) => parejo ? uds(d.puntos, 'punto', 'puntos') : `${num(d.media)} puntos de media`;
+const raiz = document.documentElement, puede = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+const llena = () => document.fullscreenElement || document.webkitFullscreenElement;
+const pantalla = () => { if (!llena()) try { puede?.call(raiz)?.catch?.(() => {}); } catch { /* no disponible */ } };
+const cambiarPantalla = () => llena() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : pantalla();
+const rotular = () => { const t = llena() ? 'Salir de pantalla completa' : 'Pantalla completa'; $('#lleno').hidden = !puede; $('#lleno').textContent = t; const b = $('[data-m=p]', deck); if (b) b.textContent = t; };
+$('#lleno').onclick = cambiarPantalla;
+for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, rotular);
+rotular();
+// ---- musica: el navegador solo la deja sonar despues del primer clic o tecla ----
+const rotularSon = () => { const t = musica.suena() ? 'Quitar sonido' : 'Activar sonido'; $('#son').textContent = t; const b = $('[data-m=s]', deck); if (b) b.textContent = t; };
+musica.alCambiar(rotularSon);
+$('#son').onclick = () => musica.alternar();
+for (const e of ['click', 'keydown']) addEventListener(e, x => { if (!musica.suena() && !x.target.closest?.('#son,[data-m=s]') && !/^[mM]$/.test(x.key || '')) musica.arrancar(); }, true);
+
+// La tele no se apaga mientras esta pagina esta a la vista.
+const despierta = () => { if (!document.hidden) navigator.wakeLock?.request('screen').catch(() => {}); };
+despierta(); document.addEventListener('visibilitychange', despierta);
+
+// ---- pase de fotos: mientras se vota, cada plato en grande ----
+const pasa = $('#pasa');
+let platos = [], cual = 0, girar = null;
+const mover2 = () => { pasa.classList.remove('quieto'); clearTimeout(pasa.t); pasa.t = setTimeout(() => pasa.classList.add('quieto'), 3500); };
+function abrirPasa() {
+  if (v?.fase !== 'votacion') return;
+  pasa.innerHTML = `<div class="fotos"></div><div class="info"><div class="rotulo"></div><div class="voto"><div class="qr2">${qr(base)}</div><div><h3>Vota desde tu móvil</h3><p class="cuantos"></p></div></div></div><button>Volver al panel</button>`;
+  $('button', pasa).onclick = cerrarPasa;
+  pasa.hidden = false; cual = 0; platos = [];
+  refrescarPasa(); mover2();
+}
+function cerrarPasa() { pasa.hidden = true; clearTimeout(girar); }
+function refrescarPasa() {
+  if (pasa.hidden) return;
+  if (v.fase !== 'votacion') return cerrarPasa();
+  const id = platos[cual]?.id, vistosEq = new Set(), antes = JSON.stringify(platos), ps = v.participantes, faltan = ps.filter(p => !p.votado).map(p => p.nombre);
+  platos = ps.filter(p => !vistosEq.has(p.equipo) && vistosEq.add(p.equipo)).flatMap(p => { const autor = ps.filter(x => x.equipo === p.equipo).map(x => x.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1'); return p.platos.map(d => ({ ...d, autor })); }).sort((a, b) => a.id < b.id ? -1 : 1);
+  $('.cuantos', pasa).textContent = `${ps.length - faltan.length} de ${ps.length} ya han votado.${faltan.length && faltan.length <= 6 ? ` ${faltan.length === 1 ? 'Falta' : 'Faltan'}: ${faltan.join(', ')}.` : ''}`;
+  if (JSON.stringify(platos) !== antes) ensenar(Math.max(0, platos.findIndex(d => d.id === id)));
+}
+function ensenar(i) {
+  clearTimeout(girar);
+  if (!platos.length) return cerrarPasa();
+  cual = (i + platos.length) % platos.length;
+  const d = platos[cual], caja = $('.fotos', pasa), sig = platos[(cual + 1) % platos.length];
+  while (caja.children.length > 1) caja.firstChild.remove(); // se queda la anterior debajo mientras entra la nueva
+  caja.insertAdjacentHTML('beforeend', imagen(d));
+  $('.rotulo', pasa).innerHTML = `<h2>${esc(d.nombre)}</h2><p>${esc(d.autor)}</p>`;
+  if (sig.foto) new Image().src = urlFoto(sig.foto);
+  if (platos.length > 1) girar = setTimeout(() => ensenar(cual + 1), 7000);
+}
+pasa.addEventListener('pointermove', mover2);
+pasa.addEventListener('click', e => { mover2(); if (!e.target.closest('button')) ensenar(cual + (e.clientX < innerWidth / 4 ? -1 : 1)); });
+
+// ---- cuenta atras: salta cuando vota la ultima persona que faltaba ----
+const cuenta = $('#cuenta');
+let faltaba = false, tic = null;
+const verResultados = async () => { await fase('resultados'); n = 0; abrirDeck(); };
+function pararCuenta() { musica.tension(false); clearTimeout(tic); tic = null; cuenta.hidden = true; }
+function vigilar() {
+  const falta = v.participantes.some(p => !p.votado), votando = v.fase === 'votacion';
+  if (!votando || falta) pararCuenta();
+  if (votando && !falta && faltaba && !tic) { if (dlg.open) dlg.close(); contar(5); }
+  faltaba = votando && falta;
+}
+function contar(s) {
+  if (!s) {
+    tic = null; // la cuenta sigue a la vista hasta que llegan los resultados
+    return verResultados().catch(e => { pararCuenta(); preguntar('No se ha podido cerrar la votación', e.message, 'Probar otra vez', verResultados); });
+  }
+  musica.tension(true); musica.pitido(s === 1);
+  cuenta.hidden = false;
+  cuenta.innerHTML = `<h2>¡Ya han votado todos!</h2><b>${s}</b><p>Los resultados salen enseguida.</p><button>Esperar</button>`;
+  $('button', cuenta).onclick = pararCuenta;
+  tic = setTimeout(() => contar(s - 1), 1000);
+}
 const pieza = (d, parejo, oro) => `<div class="pieza ${oro ? 'oro' : ''}">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}, ${pts(d, parejo)}</p></div>`;
 const tam = l => l.length > 6 ? 'muchos' : l.length > 1 ? 'varios' : '';
 const lugar = (l, parejo, oro) => `<div class="lugar ${tam(l)}">${l.map(d => pieza(d, parejo, oro)).join('')}</div>`;
 // Reparte en paginas parecidas de como mucho k filas.
 const trozos = (l, k) => { const t = Math.ceil(l.length / k), m = Math.ceil(l.length / t); return Array.from({ length: t }, (_, i) => l.slice(i * m, i * m + m)); };
-// Los totales se ensenan si cuentan la misma historia que la media, que es la que decide.
-const totales = x => ({ ...x, parejo: x.parejo || x.filas.every((d, i, l) => !i || (l[i - 1].pos === d.pos ? l[i - 1].puntos === d.puntos : l[i - 1].puntos >= d.puntos && (l[i - 1].puntos > d.puntos || l[i - 1].media === d.media))) });
 const confeti = () => `<div class="conf">${Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffc93c', '#ff9dbd', '#fff', '#d3122f', '#7fd6a6'][i % 5]};animation-duration:${3 + (i * 7 % 30) / 10}s;animation-delay:-${(i * 13 % 60) / 10}s"></i>`).join('')}</div>`;
 const tabla = (l, x) => { const max = Math.max(...x.filas.map(d => d.media)) || 1; return `<ol class="tabla">${l.map(d => `<li class="${d.pos === 1 ? 'top' : ''}"><span class="pos">${d.pos}.º</span>${imagen(d)}<span><span class="n">${esc(d.nombre)}</span><small>${esc(d.autor)}</small></span><span class="via"><i style="width:${d.media / max * 100}%"></i></span><span>${x.parejo ? uds(d.puntos, 'punto', 'puntos') : num(d.media) + ' de media'}</span></li>`).join('')}</ol>`; };
 
 function montar(r) {
-  const s = [], di = (c, h) => s.push({ c, h }), cats = ['tapa', 'postre'].filter(c => r.cats[c].filas.length);
-  const total = cats.reduce((a, c) => a + r.cats[c].filas.length, 0);
+  const s = [], di = (c, h, redoble = 0) => s.push({ c, h, redoble }), x = totales(r.total), N = x.filas.length, q = p => x.filas.filter(d => d.pos === p);
+  const pr = r.premios.filter(y => y.filas.length), nombres = pr.map(y => PREMIO[y.k].n).join(', ').replace(/, ([^,]*)$/, ' y $1');
   di('', `<div class="par">${DIBUJO.tapa}${DIBUJO.postre}</div><h2>Y los ganadores son…</h2><p>Concurso de tapas y postres</p>`);
-  di('', `<h3>Lo que hemos comido y votado</h3><div class="cifras"><div><b>${r.participantes}</b><span>participantes</span></div><div><b>${total}</b><span>platos</span></div><div><b>${r.votantes}</b><span>${r.votantes === 1 ? 'votante' : 'votantes'}</span></div></div>`);
-  const pr = r.premios.filter(x => x.filas.length);
-  if (pr.length) di('premio', `<h2>Premios especiales</h2><p>${pr.map(x => PREMIO[x.k].t).join(', ')}. Cada persona ha elegido su podio: 3 puntos al primero, 2 al segundo y 1 al tercero.</p>`);
-  for (const y of pr) {
-    const k = y.k, x = totales(y);
-    const g = x.filas.filter(d => d.pos === 1), otros = x.filas.filter(d => d.pos > 1 && d.pos <= 3).slice(0, 3);
-    di('premio', `${confeti()}<h3>${PREMIO[k].t}${g.length > 1 ? ' (empate)' : ''}</h3>${lugar(g, x.parejo, true)}${otros.length ? `<div class="sigue">${otros.map(d => `<span>${d.pos}.º ${esc(d.nombre)} (${esc(d.autor)})</span>`).join('')}</div>` : ''}`);
+  di('', `<h3>Lo que hemos comido y votado</h3><div class="cifras"><div><b>${r.participantes}</b><span>participantes</span></div><div><b>${N}</b><span>${N === 1 ? 'plato' : 'platos'}</span></div><div><b>${r.votantes}</b><span>${r.votantes === 1 ? 'votante' : 'votantes'}</span></div></div>`);
+  di('premio', `<h2>Los premios</h2><p>${pr.map(y => PREMIO[y.k].t).join(', ')}. En cada uno, cada persona ha elegido su podio: 3 puntos al primero, 2 al segundo y 1 al tercero.</p>`);
+  for (const o of pr) {
+    const y = totales(o), g = y.filas.filter(d => d.pos === 1), otros = y.filas.filter(d => d.pos > 1 && d.pos <= 3).slice(0, 3);
+    di('premio', `${confeti()}<h3>${PREMIO[o.k].t}${g.length > 1 ? ' (empate)' : ''}</h3>${lugar(g, y.parejo, true)}${otros.length ? `<div class="sigue">${otros.map(d => `<span>${d.pos}.º ${esc(d.nombre)} (${esc(d.autor)})</span>`).join('')}</div>` : ''}`, 2.4);
   }
-  for (const c of cats) {
-    const x = totales(r.cats[c]), N = x.filas.length, q = p => x.filas.filter(d => d.pos === p);
-    di(c, `<div class="par">${DIBUJO[c]}</div><h2>${CAT[c].varios}</h2><p>${N === 1 ? 'Un solo plato en esta categoría.' : `Compiten ${N} platos. El primero de cada lista suma ${N} puntos, el segundo ${N - 1}, y así hasta el último.`}${x.parejo ? '' : ' Cuenta la media por voto, porque nadie vota sus platos y no todos reciben los mismos votos.'}</p>`);
-    for (const l of trozos(x.filas.filter(d => d.pos > 3), 8).reverse()) di(c, `<h3>${l[0].pos === l[l.length - 1].pos ? `En el puesto ${l[0].pos}` : `Del puesto ${l[l.length - 1].pos} al ${l[0].pos}`}</h3>${tabla(l, x)}`);
-    for (const p of [3, 2]) if (q(p).length) di(c, `<h3>${p === 3 ? 'Tercer puesto' : 'Segundo puesto'}${q(p).length > 1 ? ' (empate)' : ''}</h3>${lugar(q(p), x.parejo)}`);
-    const g = q(1);
-    di(c, `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">${g.length > 1 ? '¡Empate en lo más alto!' : c === 'tapa' ? '¡La mejor tapa!' : '¡El mejor postre!'}</h2>${lugar(g, x.parejo, true)}`);
-    if (N > 1) trozos(x.filas, 8).forEach((l, i, t) => di(c, `<h3>Clasificación de ${CAT[c].varios.toLowerCase()}${t.length > 1 ? ` (${i + 1} de ${t.length})` : ''}</h3>${tabla(l, x)}`));
-  }
-  const fin = cats.flatMap(c => r.cats[c].filas.filter(d => d.pos === 1));
-  di('', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${CAT[d.cat].uno} de ${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
+  di('total', `<div class="par">${DIBUJO.tapa}${DIBUJO.postre}</div><h2>Y en total…</h2><p>${pr.length > 1 ? `Sumamos los puntos de ${nombres}.` : 'Esta es la clasificación completa.'}${x.parejo ? '' : ' Cuenta la media por votante, porque nadie vota sus platos y no todos pueden recibir los mismos votos.'}</p>`);
+  for (const l of trozos(x.filas.filter(d => d.pos > 3), 8).reverse()) di('total', `<h3>${l[0].pos === l[l.length - 1].pos ? `En el puesto ${l[0].pos}` : `Del puesto ${l[l.length - 1].pos} al ${l[0].pos}`}</h3>${tabla(l, x)}`);
+  for (const p of [3, 2]) if (q(p).length) di('total', `<h3>${p === 3 ? 'Tercer puesto' : 'Segundo puesto'}${q(p).length > 1 ? ' (empate)' : ''}</h3>${lugar(q(p), x.parejo)}`, 2.4);
+  const fin = q(1);
+  di('total', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">${fin.length > 1 ? '¡Empate en lo más alto!' : '¡El plato ganador!'}</h2>${lugar(fin, x.parejo, true)}`, 4);
+  trozos(x.filas, 8).forEach((l, i, t) => di('total', `<h3>Clasificación total${t.length > 1 ? ` (${i + 1} de ${t.length})` : ''}</h3>${tabla(l, x)}`));
+  di('', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
   return s;
+}
+let reloj, espera, tapado = false;
+const vistos = new Set(); // cada redoble suena solo la primera vez que se llega a su diapositiva
+function correr() {
+  clearTimeout(reloj); $('.ritmo', deck)?.remove();
+  if (!pase.auto || tapado || deck.hidden || n >= dias.length - 1) return;
+  deck.insertAdjacentHTML('beforeend', `<i class="ritmo" style="animation-duration:${pase.seg}s"></i>`);
+  reloj = setTimeout(() => ver(n + 1), pase.seg * 1000);
+}
+function destapar() {
+  clearTimeout(espera);
+  tapado = false;
+  $('.dia', deck)?.classList.remove('tapado');
+  musica.cortar(true, dias[n].h.includes('class="conf"'));
+  correr();
 }
 function ver(i) {
   if (!dias.length) return;
-  n = Math.max(0, Math.min(dias.length - 1, i));
-  deck.innerHTML = `<div class="dia ${dias[n].c}">${dias[n].h}</div><nav class="mando"><button data-m="-1" aria-label="Anterior" ${n ? '' : 'disabled'}>◀</button><span>${n + 1} / ${dias.length}</span><button data-m="1" aria-label="Siguiente" ${n < dias.length - 1 ? '' : 'disabled'}>▶</button><button data-m="p">Pantalla completa</button><button data-m="x">Salir</button></nav>`;
+  const d = Math.max(0, Math.min(dias.length - 1, i));
+  if (tapado && d > n) return destapar(); // con prisa: descubre ya, sin saltarse el plato
+  if (d !== n) { clearTimeout(espera); if (tapado) musica.cortar(); tapado = false; }
+  n = d;
+  if (!deck.hidden && !vistos.has(n)) {
+    vistos.add(n);
+    if (dias[n].redoble) { tapado = true; musica.redoble(dias[n].redoble); espera = setTimeout(destapar, dias[n].redoble * 1000); }
+    else if (dias[n].h.includes('class="conf"')) musica.fanfarria();
+  }
+  deck.innerHTML = `<div class="dia ${dias[n].c} ${tapado ? 'tapado' : ''}">${dias[n].h}</div><nav class="mando"><button data-m="-1" aria-label="Anterior" ${n ? '' : 'disabled'}>◀</button><span>${n + 1} / ${dias.length}</span><button data-m="1" aria-label="Siguiente" ${n < dias.length - 1 ? '' : 'disabled'}>▶</button><button data-m="a">${pase.auto ? 'Pasar a manual' : 'Pasar a automático'}</button><button data-m="s"></button><button data-m="p"></button><button data-m="x">Salir</button></nav>`;
+  rotular(); rotularSon(); correr();
+  if (!deck.hidden && n === dias.length - 1) avisarMoviles();
 }
-function abrirDeck() { deck.hidden = false; ver(n); mover(); }
-function cerrarDeck() { deck.hidden = true; if (document.fullscreenElement) document.exitFullscreen(); }
+// Al llegar a la ultima diapositiva, cada movil recibe como han quedado sus platos.
+let avisando = false;
+async function avisarMoviles() {
+  if (avisando || !v || v.fase !== 'resultados' || v.acabado) return;
+  avisando = true;
+  try { await mandar('acabado', {}); } catch { /* se reintenta con el siguiente cambio o con el boton del panel */ }
+  avisando = false;
+}
+function abrirDeck() { deck.hidden = false; musica.fondo(false); ver(n); mover(); }
+function cerrarDeck() { deck.hidden = true; clearTimeout(reloj); clearTimeout(espera); if (tapado) musica.cortar(); tapado = false; vistos.clear(); musica.fondo(true); }
 let quieto;
 function mover() { deck.classList.remove('quieto'); clearTimeout(quieto); quieto = setTimeout(() => deck.classList.add('quieto'), 3500); }
 deck.addEventListener('pointermove', mover);
@@ -215,17 +369,28 @@ deck.addEventListener('click', e => {
   mover();
   const m = e.target.closest('button')?.dataset.m;
   if (m === 'x') return cerrarDeck();
-  if (m === 'p') return document.fullscreenElement ? document.exitFullscreen() : pantalla();
+  if (m === 'p') return cambiarPantalla();
+  if (m === 's') return musica.alternar();
+  if (m === 'a') return ponerPase({ auto: !pase.auto });
   if (m) return ver(n + +m);
   if (e.target.closest('.mando')) return;
   const dx = e.clientX - (toque ?? e.clientX);
   ver(n + (Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : e.clientX < innerWidth / 4 ? -1 : 1));
 });
 addEventListener('keydown', e => {
-  if (deck.hidden || dlg.open) return;
-  const k = e.key, a = { ArrowRight: n + 1, ArrowDown: n + 1, PageDown: n + 1, ' ': n + 1, Enter: n + 1, ArrowLeft: n - 1, ArrowUp: n - 1, PageUp: n - 1, Backspace: n - 1, Home: 0, End: dias.length - 1 }[k];
+  const k = e.key;
+  if (dlg.open || !cuenta.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (k === 'f' || k === 'F') return cambiarPantalla();
+  if (k === 'm' || k === 'M') return musica.alternar();
+  if (!pasa.hidden) {
+    if (k === 'Escape') cerrarPasa();
+    if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); ensenar(cual + (k === 'ArrowRight' ? 1 : -1)); }
+    return;
+  }
+  if (deck.hidden) return;
+  const a = { ArrowRight: n + 1, ArrowDown: n + 1, PageDown: n + 1, ' ': n + 1, Enter: n + 1, ArrowLeft: n - 1, ArrowUp: n - 1, PageUp: n - 1, Backspace: n - 1, Home: 0, End: dias.length - 1 }[k];
   if (a != null) { e.preventDefault(); return ver(a); }
-  if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : pantalla();
+  if (k === 'a' || k === 'A') ponerPase({ auto: !pase.auto });
   if (k === 'Escape') cerrarDeck();
 });
 }</script></body></html>

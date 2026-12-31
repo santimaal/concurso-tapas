@@ -1,13 +1,17 @@
 // Utilidades compartidas por el movil y la tele.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CAT = { tapa: { uno: 'Tapa', varios: 'Tapas' }, postre: { uno: 'Postre', varios: 'Postres' } };
 const PREMIO = {
-  sabor: { t: 'Mejor sabor', p: '¿Cuáles están más ricos?' },
-  presentacion: { t: 'Mejor presentación', p: '¿Cuáles entran más por los ojos?' },
-  originalidad: { t: 'Más original', p: '¿Cuáles te han sorprendido más?' },
-  navideno: { t: 'Más navideño', p: '¿Cuáles saben más a Navidad?' },
+  sabor: { n: 'sabor', t: 'Mejor sabor', p: '¿Cuáles están más ricos?' },
+  presentacion: { n: 'presentación', t: 'Mejor presentación', p: '¿Cuáles entran más por los ojos?' },
+  originalidad: { n: 'originalidad', t: 'Más original', p: '¿Cuáles te han sorprendido más?' },
+  dificultad: { n: 'dificultad', t: 'Más difícil', p: '¿Cuáles tienen más trabajo detrás?' },
 };
+const uds = (x, uno, varios) => `${x} ${x === 1 ? uno : varios}`;
+const num = x => String(x).replace('.', ',');
+const pts = (d, parejo) => parejo ? uds(d.puntos, 'punto', 'puntos') : `${num(d.media)} puntos de media`;
+// Los totales se ensenan si cuentan la misma historia que la media, que es la que decide.
+const totales = x => ({ ...x, parejo: x.parejo || x.filas.every((d, i, l) => !i || (l[i - 1].pos === d.pos ? l[i - 1].puntos === d.puntos : l[i - 1].puntos >= d.puntos && (l[i - 1].puntos > d.puntos || l[i - 1].media === d.media))) });
 const guarda = {
   leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   poner(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* modo privado */ } },
@@ -16,19 +20,48 @@ const guarda = {
 const DIBUJO = {
   tapa: `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="166" rx="92" ry="22" fill="#c9d6df"/><ellipse cx="100" cy="160" rx="92" ry="22" fill="#fff"/><ellipse cx="100" cy="160" rx="66" ry="13" fill="#e6eef3"/><path d="M38 132q0-24 62-24t62 24v14q0 18-62 18t-62-18z" fill="#b8692a"/><ellipse cx="100" cy="130" rx="62" ry="21" fill="#f6cf8b"/><path d="M42 122q18-26 38-12t36-6 42 18q4 16-20 14t-36 4-38 0-22-18z" fill="#d8344a"/><path d="M54 120q16-14 32-3t36-4 26 10" fill="none" stroke="#ffc2c8" stroke-width="5" stroke-linecap="round"/><path d="M100 18v92" stroke="#c98a3d" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="84" rx="25" ry="20" fill="#7f9e2b"/><path d="M78 90a25 20 0 0 0 44 2q-20 10-44-2z" fill="#5f7a1a"/><ellipse cx="92" cy="77" rx="7" ry="4" fill="#c5d977"/><ellipse cx="100" cy="50" rx="21" ry="18" fill="#e8402f"/><path d="M81 55a21 18 0 0 0 38 1q-18 8-38-1z" fill="#b82418"/><ellipse cx="93" cy="44" rx="6" ry="3.5" fill="#ffaa9c"/><circle cx="100" cy="17" r="8" fill="#ffc93c"/></svg>`,
   postre: `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="166" rx="92" ry="22" fill="#c9d6df"/><ellipse cx="100" cy="160" rx="92" ry="22" fill="#fff"/><ellipse cx="100" cy="158" rx="72" ry="15" fill="#a84c12"/><path d="M58 84h84l14 66q-8 14-56 14t-56-14z" fill="#ffd36b"/><path d="M122 84h20l14 66q-4 10-30 13z" fill="#f0b23e"/><path d="M56 84q0-15 44-15t44 15l5 24q-7 8-11-2t-13 2q-3 16-11 3t-15 0q-6 20-13 1t-13-2-13 4-12-6z" fill="#a84c12"/><ellipse cx="100" cy="82" rx="42" ry="12" fill="#c8641d"/><path d="M72 78q-2-14 14-14 0-14 14-14t14 14q16 0 14 14-8 10-28 10t-28-10z" fill="#fff"/><path d="M104 88q22-2 24-10 0-8-6-12 2 14-18 22z" fill="#e3ebf0"/><circle cx="100" cy="44" r="14" fill="#d3122f"/><circle cx="95" cy="39" r="4" fill="#ff9dbd"/><path d="M101 31q2-16 18-20" fill="none" stroke="#0b5d3b" stroke-width="4" stroke-linecap="round"/></svg>`,
+  campana: `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="160" rx="92" ry="16" fill="#c9d6df"/><ellipse cx="100" cy="154" rx="92" ry="16" fill="#fff"/><path d="M28 150a72 78 0 0 1 144 0q-72 16-144 0z" fill="#ffc93c"/><path d="M128 79a72 78 0 0 1 44 71q-20 5-42 7 14-40-2-78z" fill="#e5a61c"/><path d="M48 136q4-34 32-46" fill="none" stroke="#fff1c4" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="62" r="12" fill="#d3122f"/><circle cx="96" cy="58" r="3.5" fill="#ff9dbd"/></svg>`,
 };
 const urlFoto = n => n.startsWith('data:') ? n : `${NUBE}/storage/v1/object/public/fotos/${encodeURIComponent(n)}`;
 const aleatorio = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-const imagen = d => `<div class="plato">${d.foto ? `<img src="${urlFoto(d.foto)}" alt="${esc(d.nombre)}">` : DIBUJO[d.cat]}</div>`;
+const imagen = d => `<div class="plato">${d.foto ? `<img src="${urlFoto(d.foto)}" alt="${esc(d.nombre)}">` : DIBUJO.campana}</div>`;
 
-// Guirnalda de luces: dos capas de bombillas que se alternan.
+// Guirnalda de luces: un solo cable continuo que cuelga de clavos, con las bombillas enganchadas a el.
+// Se dibuja al ancho real de la pantalla y siempre entera, sea cual sea el alto de la franja.
+const LUCES = [['#fff3c4', '#ffb81f', '#b86a00'], ['#ffe3ee', '#ff7fae', '#a82a5c'], ['#dcffe6', '#3ccf7e', '#0b6b3a'], ['#ffffff', '#ffe9c2', '#b89468'], ['#dff1ff', '#4aa8f5', '#134f91']];
+function guirnalda(g) {
+  const alto = g.clientHeight, ancho = g.clientWidth;
+  if (!alto || !ancho) return;
+  const W = ancho * 80 / alto, azar = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const tramos = Math.max(2, Math.round(W / 250)), paso = W / (tramos - .3), clavos = [];
+  for (let i = 0; i <= tramos + 1; i++) clavos.push([(i - .65) * paso + (azar(i) - .5) * paso * .16, 6 + azar(i + 40) * 3]);
+  let cable = `M${clavos[0]}`, casquillos = '', apagadas = '', num = 0;
+  const vivas = ['', '', ''];
+  for (let i = 0; i < clavos.length - 1; i++) {
+    const [x0, y0] = clavos[i], [x1, y1] = clavos[i + 1], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + 36 + azar(i + 80) * 14;
+    cable += `Q${cx} ${cy} ${x1} ${y1}`;
+    const n = Math.max(3, Math.round((x1 - x0) / 47));
+    for (let k = 0; k < n; k++, num++) {
+      const t = (k + .5) / n, x = x0 + (x1 - x0) * t, y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1;
+      const donde = `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((.5 - t) * 14 + (azar(num + 200) - .5) * 12).toFixed(1)})"`, c = num % LUCES.length;
+      const vidrio = 'M-3.5 8C-10 13-9.4 24 0 34 9.4 24 10 13 3.5 8Z';
+      apagadas += `<path ${donde} d="${vidrio}" fill="url(#ap${c})"/>`;
+      vivas[num % 3] += `<g ${donde}><circle cy="20" r="26" fill="url(#ha${c})"/><path d="${vidrio}" fill="url(#en${c})"/></g>`;
+      casquillos += `<g ${donde}><path d="M-3.6 13.5q-2 4.500-.6 9" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/><rect x="-4.300" y="-2" width="8.600" height="11.500" rx="1.800" fill="url(#cas)"/><path d="M-4.300 3h8.600M-4.300 6h8.600" stroke="#06170d" stroke-width=".8" opacity=".7"/></g>`;
+    }
+  }
+  const tono = (id, a, b, c) => `<radialGradient id="${id}" cx=".48" cy=".42" r=".62"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+  g.innerHTML = `<svg viewBox="0 0 ${W.toFixed(1)} 80" width="100%" height="100%"><defs><linearGradient id="cas"><stop offset="0" stop-color="#0c2616"/><stop offset=".35" stop-color="#37684a"/><stop offset="1" stop-color="#0a1f12"/></linearGradient>${LUCES.map(([a, b, c], i) => tono('ap' + i, b, c, c) + tono('en' + i, '#fff', a, b) + `<radialGradient id="ha${i}"><stop offset="0" stop-color="${b}" stop-opacity=".6"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+<path d="${cable}" fill="none" stroke="#000" stroke-width="3" opacity=".16" transform="translate(2 4)"/>
+<path d="${cable}" fill="none" stroke="#0d2a18" stroke-width="3.400" stroke-linejoin="round"/><path d="${cable}" fill="none" stroke="#4b8060" stroke-width="1.300" stroke-dasharray="4 3"/>
+${apagadas}${vivas.map((v, i) => `<g class="viva" style="animation-delay:${-i * 1.1}s">${v}</g>`).join('')}${casquillos}
+${clavos.map(([x, y]) => `<circle cx="${x + 1}" cy="${y + 1.5}" r="4" opacity=".25"/><circle cx="${x}" cy="${y}" r="3.800" fill="#c9a24a"/><circle cx="${x - 1}" cy="${y - 1.2}" r="1.400" fill="#fff3cf"/>`).join('')}</svg>`;
+}
 for (const g of document.querySelectorAll('.luces')) {
-  const cols = ['#ffc93c', '#ff9dbd', '#7fd6a6', '#fff'];
-  const capa = (viva, cable) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 54">${cable ? '<path d="M0 6Q60 34 120 6T240 6" fill="none" stroke="#5c0615" stroke-width="3"/><path d="M120 6Q180 34 240 6" fill="none" stroke="#5c0615" stroke-width="3"/><path d="M120 6Q180-22 240 6" fill="none" stroke="#d3122f" stroke-width="5"/>' : ''}${cols.map((c, i) => { const x = 30 + i * 60, y = 17; return `<rect x="${x - 4}" y="${y - 2}" width="8" height="9" fill="#5c0615"/><path d="M${x} ${y + 6}c11 6 9 20 0 26c-9-6-11-20 0-26z" fill="${c}" opacity="${viva === i % 2 ? 1 : cable ? .55 : 0}"/>`; }).join('')}</svg>`)}")`;
   g.setAttribute('aria-hidden', 'true');
-  g.style.backgroundImage = capa(0, true);
-  g.innerHTML = '<i></i>';
-  g.firstChild.style.backgroundImage = capa(1, false);
+  let antes = '';
+  const pintar = () => { const m = g.clientWidth + 'x' + g.clientHeight; if (m !== antes) { antes = m; guirnalda(g); } };
+  pintar(); addEventListener('resize', pintar);
 }
 
 // Llama a una funcion del servidor (Supabase).
@@ -110,36 +143,37 @@ async function reducir(archivo) {
   } finally { URL.revokeObjectURL(u); }
 }
 
-// Formulario: nombre, por libre o en grupo, y los 2 platos (o a que grupo unirse).
+// Formulario: nombre, por libre o en grupo, y de 1 a 6 platos (o a que grupo unirse).
 // borrador: clave de localStorage para no perder lo escrito. Devuelve ponerGrupos().
 let nForm = 0;
+const MAX_PLATOS = 6;
 function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
   const n = ++nForm, mio = valor?.grupo ? valor.equipo : null;
   const v = (valor && { ...valor, modo: valor.grupo ? 'grupo' : 'solo' }) || (borrador && guarda.leer(borrador)) || {};
-  const platos = v.platos || [{}, {}], fotos = [0, 1].map(i => platos[i]?.foto || null);
+  // Del borrador solo vuelven los platos con nombre: por defecto se pide uno.
+  const previos = (v.platos || []).filter(p => valor || p.nombre?.trim());
+  const platos = (previos.length ? previos : [{}]).map(p => ({ id: p.id, nombre: p.nombre || '', foto: p.foto || null })), quitados = [];
   let leyendo = 0, elegido = mio || v.equipo || null; // null: aun no ha elegido; '': grupo nuevo
   caja.innerHTML = `<form class="ficha" novalidate>
     <label class="campo" for="f${n}n">Nombre<input type="text" id="f${n}n" maxlength="30" autocomplete="off" value="${esc(v.nombre)}"></label>
     <fieldset><legend>¿Cómo participas?</legend><div class="tipo" role="radiogroup" aria-label="Cómo participas">
       ${[['solo', 'Por mi cuenta'], ['grupo', 'En grupo']].map(([k, t]) => `<label><input type="radio" id="f${n}m${k}" name="f${n}modo" value="${k}" ${v.modo === k ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
       <div class="grupos" role="radiogroup" aria-label="Tu grupo"></div></fieldset>
-    <div class="platos ficha">${[0, 1].map(i => `<fieldset><legend>Plato ${i + 1}</legend>
-      <div class="tipo" role="radiogroup" aria-label="Tipo de plato ${i + 1}">${['tapa', 'postre'].map(c => `<label><input type="radio" id="f${n}c${i}${c}" name="f${n}c${i}" value="${c}" ${platos[i]?.cat === c ? 'checked' : ''}><span>${CAT[c].uno}</span></label>`).join('')}</div>
-      <label class="campo" for="f${n}d${i}">Nombre del plato<input type="text" id="f${n}d${i}" maxlength="50" autocomplete="off" value="${esc(platos[i]?.nombre)}"></label>
-      <label class="foto"><span></span><input type="file" id="f${n}f${i}" accept="image/*" aria-label="Foto del plato ${i + 1} (opcional)"></label>
-      <button type="button" class="no" data-quitar="${i}">Quitar foto</button></fieldset>`).join('')}</div>
+    <div class="platos ficha"><div class="lista ficha"></div><button type="button" class="no" data-otro>Añadir otro plato</button></div>
     <p class="error" role="alert"></p>
     <button class="si">${esc(boton)}</button>${cancelar ? '<button type="button" class="no" data-cancelar>Cancelar</button>' : ''}</form>`;
   const f = $('form', caja), err = $('.error', f), ok = $('.si', f);
   const modo = () => $(`[name=f${n}modo]:checked`, f)?.value;
   const seUne = () => modo() === 'grupo' && elegido && elegido !== mio;
   const leer = () => ({ nombre: $(`#f${n}n`).value, modo: modo(), equipo: modo() === 'grupo' ? elegido || null : null,
-    platos: [0, 1].map(i => ({ nombre: $(`#f${n}d${i}`).value, cat: $(`[name=f${n}c${i}]:checked`, f)?.value, foto: fotos[i] })) });
-  const pinta = i => {
-    const s = f.querySelectorAll('.foto span')[i];
-    s.innerHTML = fotos[i] ? `<img src="${esc(urlFoto(fotos[i]))}" alt="">` : `${DIBUJO[$(`[name=f${n}c${i}]:checked`, f)?.value || 'tapa']}Añadir foto (opcional)`;
-    f.querySelector(`[data-quitar="${i}"]`).hidden = !fotos[i];
-  };
+    platos: platos.map(p => ({ ...p })), quitados });
+  function pintar() {
+    $('.lista', f).innerHTML = platos.map((p, i) => `<fieldset><legend>${platos.length > 1 ? `Plato ${i + 1}` : 'Tu plato'}</legend>
+      <label class="campo" for="f${n}d${i}">Nombre del plato<input type="text" id="f${n}d${i}" data-nombre="${i}" maxlength="50" autocomplete="off" value="${esc(p.nombre)}"></label>
+      <label class="foto"><span>${p.foto ? `<img src="${esc(urlFoto(p.foto))}" alt="">` : `${DIBUJO.campana}Añadir foto (opcional)`}</span><input type="file" id="f${n}f${i}" data-foto="${i}" accept="image/*" aria-label="Foto del plato ${i + 1} (opcional)"></label>
+      ${p.foto ? `<button type="button" class="no" data-quitar="${i}">Quitar foto</button>` : ''}${platos.length > 1 ? `<button type="button" class="no" data-fuera="${i}">Quitar este plato</button>` : ''}</fieldset>`).join('');
+    $('[data-otro]', f).hidden = platos.length >= MAX_PLATOS;
+  }
   function verModo() {
     $('.grupos', f).hidden = modo() !== 'grupo';
     const falta = !modo() || (modo() === 'grupo' && elegido === null);
@@ -156,28 +190,29 @@ function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
     const op = (id, t, s) => `<label><input type="radio" id="f${n}g${id}" name="f${n}eq" value="${id}" ${elegido === id ? 'checked' : ''}><span><b>${esc(t)}</b><small>${esc(s)}</small></span></label>`;
     $('.grupos', f).innerHTML = (mio ? op(mio, valor.con ? `Mi grupo, con ${valor.con}` : 'Mi grupo', 'Si cambias los platos, cambian para todo el grupo') : '')
       + otros.map(g => op(esc(g.id), `Unirme a ${g.nombres}`, 'Sus platos ya están puestos')).join('')
-      + op('', mio ? 'Crear otro grupo' : 'Crear un grupo nuevo', 'Pongo yo los 2 platos y los demás se unen')
+      + op('', mio ? 'Crear otro grupo' : 'Crear un grupo nuevo', 'Pongo yo los platos y los demás se unen')
       + (otros.length || mio ? '' : '<p>Si alguien de tu grupo ya se está apuntando, espera un momento: su grupo saldrá aquí solo.</p>');
     if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
     verModo();
   }
-  pinta(0); pinta(1); ponerGrupos(grupos || []); verModo();
-  const recordar = () => { if (borrador) { const d = leer(); d.platos.forEach(p => { p.foto = null; }); guarda.poner(borrador, d); } };
-  f.addEventListener('input', recordar);
+  pintar(); ponerGrupos(grupos || []); verModo();
+  const recordar = () => { if (borrador) { const d = leer(); d.platos.forEach(p => { p.foto = null; }); delete d.quitados; guarda.poner(borrador, d); } };
+  f.addEventListener('input', e => { const i = e.target.dataset.nombre; if (i != null) platos[i].nombre = e.target.value; recordar(); });
   f.addEventListener('change', async e => {
     const t = e.target;
     if (t.name === `f${n}modo`) { verModo(); return recordar(); }
     if (t.name === `f${n}eq`) { elegido = t.value; verModo(); return recordar(); }
-    if (t.type === 'radio') return pinta(+t.name.slice(-1));
     if (t.type !== 'file' || !t.files[0]) return;
-    const i = +t.id.slice(-1);
+    const p = platos[t.dataset.foto];
     err.textContent = ''; leyendo++; verModo();
-    try { fotos[i] = await reducir(t.files[0]); pinta(i); } catch { err.textContent = 'No se ha podido abrir esa foto. Prueba con otra.'; }
+    try { p.foto = await reducir(t.files[0]); pintar(); } catch { err.textContent = 'No se ha podido abrir esa foto. Prueba con otra.'; }
     t.value = ''; leyendo--; verModo();
   });
   f.addEventListener('click', e => {
-    const q = e.target.dataset.quitar;
-    if (q != null) { fotos[q] = null; pinta(+q); }
+    const { quitar, fuera, otro } = e.target.dataset;
+    if (quitar != null) { platos[quitar].foto = null; pintar(); }
+    if (fuera != null) { const [p] = platos.splice(fuera, 1); if (p.id) quitados.push(p.id); pintar(); recordar(); }
+    if (otro != null) { platos.push({ nombre: '', foto: null }); pintar(); recordar(); $(`#f${n}d${platos.length - 1}`).focus(); }
     if ('cancelar' in e.target.dataset) cancelar();
   });
   f.addEventListener('submit', async e => {
@@ -185,9 +220,9 @@ function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
     if (ok.disabled) return;
     err.textContent = ''; ok.disabled = true; ok.textContent = 'Guardando…';
     try {
-      if (!seUne()) for (const i of [0, 1]) if (fotos[i]?.startsWith('data:')) fotos[i] = await subirFoto(fotos[i]);
+      if (!seUne()) for (const p of platos) if (p.foto?.startsWith('data:')) p.foto = await subirFoto(p.foto);
       const d = leer();
-      if (seUne()) delete d.platos;
+      if (seUne()) { delete d.platos; delete d.quitados; }
       await enviar(d);
       if (borrador) guarda.poner(borrador, null);
     } catch (x) { err.textContent = x.message; } finally { ok.textContent = boton; verModo(); }

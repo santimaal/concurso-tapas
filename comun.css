@@ -15,9 +15,9 @@ button:disabled{opacity:.45;cursor:default}
 input[type=text]{width:100%;min-height:48px;border:2px solid var(--linea);border-radius:12px;padding:8px 14px;background:#fff}
 label.campo{display:grid;gap:5px;font-weight:700}
 .error{color:#a3001d;font-weight:900}.error:empty{display:none}
-.luces{height:54px;background:repeat-x center top/240px 54px}
-.luces i{display:block;height:100%;background:repeat-x center top/240px 54px;animation:luz 1.6s infinite steps(2,jump-none)}
-@keyframes luz{from{opacity:0}to{opacity:1}}
+.luces{height:68px;overflow:hidden}.luces svg{display:block}
+.viva{animation:luz 3.3s infinite ease-in-out}
+@keyframes luz{0%,45%,100%{opacity:1}65%,80%{opacity:.12}}
 /* ficha de participante */
 .ficha{display:grid;gap:16px}
 .ficha fieldset{border:2px solid var(--linea);border-radius:18px;margin:0;padding:14px;display:grid;gap:12px}
@@ -32,9 +32,8 @@ label.campo{display:grid;gap:5px;font-weight:700}
 .tipo input{position:absolute;opacity:0}
 .tipo span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid var(--linea);font-weight:900}
 .tipo input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
-.tipo input[value=postre]:checked+span{background:var(--rosa);border-color:var(--rosa);color:var(--tinta)}
 .tipo input:focus-visible+span{outline:4px solid #1b6fe0}
-.plato{background:#fdeef1;display:grid;place-items:center;overflow:hidden}
+.plato{background:#fdeef1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .plato img{width:100%;height:100%;object-fit:cover}
 .plato svg{width:76%;height:76%}
 .corte{position:fixed;z-index:50;inset:auto 0 0;background:var(--tinta);color:#fff;text-align:center;font-weight:900;padding:12px}

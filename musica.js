@@ -194,3 +194,32 @@ const musica = (() => {
     },
   };
 })();
+// Voz del presentador: la mas natural que traiga el navegador en espanol, o la elegida en Ajustes. Si no hay, todo sigue igual pero sin voz.
+const voz = (() => {
+  const s = window.speechSynthesis, pausa = ms => new Promise(r => setTimeout(r, ms));
+  let frase = null, turno = 0; // la frase se guarda para que el navegador no la descarte a medias
+  const nota = v => (/natural|neural|premium/i.test(v.name) ? 8 : /enhanced|mejorada/i.test(v.name) ? 6 : /google/i.test(v.name) ? 4 : /m[oó]nica|jorge|marisol|elvira|[aá]lvaro|helena|laura|pablo/i.test(v.name) ? 3 : 0) + (/^es[-_]ES/i.test(v.lang) ? 3 : 0);
+  // Las voces de broma del Mac (Eddy, Flo, Grandma...) no se ofrecen.
+  const voces = () => { const l = (s?.getVoices() || []).filter(v => /^es\b/i.test(v.lang.replace('_', '-')) && !/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name)), e = guarda.leer('voz'); return l.sort((a, b) => (b.voiceURI === e) - (a.voiceURI === e) || nota(b) - nota(a)); };
+  voces(); // la lista se carga al pedirla por primera vez
+  // Se resuelve con lo que ha durado, o pasado un tiempo prudente si el navegador no avisa.
+  const una = (texto, v) => new Promise(listo => {
+    const f = frase = new SpeechSynthesisUtterance(texto), t = Date.now(), fin = () => { clearTimeout(tope); listo(Date.now() - t); }, tope = setTimeout(fin, 2500 + texto.length * 110);
+    f.voice = v; f.lang = v.lang; f.onend = f.onerror = fin;
+    s.speak(f);
+  });
+  return {
+    voces,
+    hay: () => musica.suena() && voces().length > 0,
+    callar() { turno++; frase = null; s?.cancel(); },
+    async decir(...frases) {
+      this.callar();
+      const mio = turno;
+      for (const [i, x] of frases.entries()) {
+        if (i) await pausa(280);
+        // Si se corta al instante es que ha fallado: se reintenta con la siguiente voz.
+        for (let k = 0; k < 3 && mio === turno; k++) { const l = voces(); if (!l.length || await una(x, l[k % l.length]) > 200) break; await pausa(120); }
+      }
+    },
+  };
+})();

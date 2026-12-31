@@ -13,21 +13,21 @@ button.no{background:#fbe6ea;color:var(--vino)}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:4px solid #1b6fe0;outline-offset:2px}
 input[type=text]{width:100%;min-height:48px;border:2px solid var(--linea);border-radius:12px;padding:8px 14px;background:#fff}
-label.campo{display:grid;gap:5px;font-weight:700}
+label.campo{display:grid;grid-gap:5px;gap:5px;font-weight:700}
 .error{color:#a3001d;font-weight:900}.error:empty{display:none}
 .luces{height:68px;overflow:hidden}.luces svg{display:block}
 .viva{animation:luz 3.3s infinite ease-in-out}
 @keyframes luz{0%,45%,100%{opacity:1}65%,80%{opacity:.12}}
 /* ficha de participante */
-.ficha{display:grid;gap:16px}
-.ficha fieldset{border:2px solid var(--linea);border-radius:18px;margin:0;padding:14px;display:grid;gap:12px}
+.ficha{display:grid;grid-gap:16px;gap:16px}
+.ficha fieldset{border:2px solid var(--linea);border-radius:18px;margin:0;padding:14px;display:grid;grid-gap:12px;gap:12px}
 .ficha legend{font:400 20px 'Lilita One',Nunito,sans-serif;padding:0 8px}
 .foto{position:relative;display:grid;place-items:center;height:170px;border-radius:14px;background:#fdeef1;overflow:hidden;cursor:pointer;font-weight:900;text-align:center;color:var(--vino)}
 .foto:focus-within{outline:4px solid #1b6fe0}
 .foto img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
 .foto input{position:absolute;opacity:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;cursor:pointer}
 .foto svg{height:96px;margin:auto}
-.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tipo{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;gap:8px}
 .tipo label{position:relative}
 .tipo input{position:absolute;opacity:0}
 .tipo span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:2px solid var(--linea);font-weight:900}
@@ -40,10 +40,10 @@ label.campo{display:grid;gap:5px;font-weight:700}
 dialog{border:0;border-radius:24px;padding:22px;width:94vw;width:min(560px,94vw);max-height:92vh;color:var(--tinta);background:#fff}
 dialog::backdrop{background:#3a0710cc}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.grupos{display:grid;gap:8px}
+.grupos{display:grid;grid-gap:8px;gap:8px}
 .grupos label{position:relative;cursor:pointer}
 .grupos input{position:absolute;opacity:0}
-.grupos label>span{display:grid;gap:2px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;line-height:1.25;overflow-wrap:anywhere}
+.grupos label>span{display:grid;grid-gap:2px;gap:2px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;line-height:1.25;overflow-wrap:anywhere}
 .grupos small{color:var(--gris);font-weight:700}
 .grupos input:checked+span{border-color:var(--verde);background:#e9f6ef;box-shadow:inset 0 0 0 2px var(--verde)}
 .grupos input:focus-visible+span{outline:4px solid #1b6fe0}

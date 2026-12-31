@@ -1,6 +1,15 @@
 // Para navegadores de tele antiguos.
 if (![].flatMap) Array.prototype.flatMap = function (g) { return [].concat(...this.map(g)); };
 if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const [k, v] of l) o[k] = v; return o; };
+// Hay teles que no separan los elementos con «gap» en flex: se mide y se usan margenes (.singap).
+{
+  const p = document.createElement('div');
+  p.style.cssText = 'position:absolute;visibility:hidden;display:flex;flex-direction:column;row-gap:1px';
+  p.innerHTML = '<i></i><i></i>';
+  document.documentElement.appendChild(p);
+  if (p.scrollHeight !== 1) document.documentElement.classList.add('singap');
+  p.remove();
+}
 // Utilidades compartidas por el movil y la tele.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

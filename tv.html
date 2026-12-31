@@ -193,13 +193,8 @@ function persona(p) {
 function ajustes() {
   dialogo(`<h2>Ajustes</h2><h3>Qué se vota</h3><p>El total suma los puntos de todo lo que esté marcado.</p><div>${Object.entries(PREMIO).map(([k, x]) => `<label class="tic"><input type="checkbox" id="s-${k}" value="${k}" ${v.premios.includes(k) ? 'checked' : ''} ${v.fase === 'inscripcion' ? '' : 'disabled'}>${x.t}</label>`).join('')}</div>
     ${v.fase === 'inscripcion' ? '' : '<p>Solo se pueden cambiar durante la inscripción.</p>'}
-    ${voz.voces().length ? `<h3>Voz del presentador</h3><select id="voz" aria-label="Voz del presentador" style="font:inherit;min-height:48px;border-radius:12px;border:2px solid var(--linea);padding:0 12px;background:#fff;color:inherit;width:100%">${voz.voces().map(x => `<option value="${esc(x.voiceURI)}">${esc(x.name)}</option>`).join('')}</select><button class="no" id="oir">Escuchar</button>` : ''}
     <p class="error" role="alert"></p>${v.fase === 'inscripcion' ? '<button class="si" id="ok">Guardar</button>' : ''}<button class="no" id="x">Cerrar</button><button class="no" id="r">Empezar un concurso nuevo</button><p><small>Redoble: «Assorted Rimshots», de Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 3.0</a>, recortado.</small></p>`);
   $('#x').onclick = () => dlg.close();
-  if ($('#voz')) {
-    $('#voz').onchange = e => { guarda.poner('voz', e.target.value); $('#oir').click(); };
-    $('#oir').onclick = () => voz.decir('Y el ganador es...', '¡Marta y Santi!');
-  }
   if ($('#ok')) $('#ok').onclick = async () => { try { await mandar('premios', { premios: [...dlg.querySelectorAll('.tic input:checked')].map(i => i.value) }); dlg.close(); } catch (e) { $('.error', dlg).textContent = e.message; } };
   $('#r').onclick = () => preguntar('¿Empezar un concurso nuevo?', 'Se vacían los participantes, los platos y los votos, y todos tendrán que volver a apuntarse.', 'Vaciar y empezar', () => mandar('reiniciar', {}));
 }
@@ -308,7 +303,7 @@ const confeti = () => `<div class="conf">${Array.from({ length: 46 }, (_, i) => 
 const tabla = (l, x) => { const max = Math.max(...x.filas.map(d => d.media)) || 1; return `<ol class="tabla">${l.map(d => `<li class="${d.pos === 1 ? 'top' : ''}"><span class="pos">${d.pos}.º</span>${imagen(d)}<span><span class="n">${esc(d.nombre)}</span><small>${esc(d.autor)}</small></span><span class="via"><i style="width:${d.media / max * 100}%"></i></span><span>${x.parejo ? uds(d.puntos, 'punto', 'puntos') : num(d.media) + ' de media'}</span></li>`).join('')}</ol>`; };
 
 function montar(r) {
-  const s = [], di = (c, h, redoble = 0, voz = null) => s.push({ c, h, redoble, voz }), x = totales(r.total), N = x.filas.length, q = p => x.filas.filter(d => d.pos === p);
+  const s = [], di = (c, h, redoble = 0) => s.push({ c, h, redoble }), x = totales(r.total), N = x.filas.length, q = p => x.filas.filter(d => d.pos === p);
   const pr = r.premios.filter(y => y.filas.length), nombres = pr.map(y => PREMIO[y.k].n).join(', ').replace(/, ([^,]*)$/, ' y $1');
   di('', `<div class="par">${DIBUJO.tapa}${DIBUJO.postre}</div><h2>Y los ganadores son…</h2><p>Concurso de tapas y postres</p>`);
   di('', `<h3>Lo que hemos comido y votado</h3><div class="cifras"><div><b>${r.participantes}</b><span>participantes</span></div><div><b>${N}</b><span>${N === 1 ? 'plato' : 'platos'}</span></div><div><b>${r.votantes}</b><span>${r.votantes === 1 ? 'votante' : 'votantes'}</span></div></div>`);
@@ -322,41 +317,32 @@ function montar(r) {
   for (const p of [3, 2]) if (q(p).length) di('total', `<h3>${p === 3 ? 'Tercer puesto' : 'Segundo puesto'}${q(p).length > 1 ? ' (empate)' : ''}</h3>${lugar(q(p), x.parejo)}`, 2.4);
   const fin = q(1);
   // El titulo tapado es siempre el mismo, para no chivar si hay empate o si gana un grupo.
-  di('total', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)"><span class="antes">Y el ganador es…</span><span class="luego">${fin.length > 1 ? '¡Empate en lo más alto!' : '¡El plato ganador!'}</span></h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.autor)}</h3><p>${esc(d.nombre)}, ${pts(d, x.parejo)}</p></div>`).join('')}</div>`, 4,
-    { antes: 'Y el ganador es...', luego: [...(fin.length > 1 ? ['¡Empate!'] : []), ...fin.flatMap((d, i) => [`¡${i && i === fin.length - 1 ? 'Y ' : ''}${d.autor}!`, `Con ${d.nombre}.`])] });
+  di('total', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)"><span class="antes">Y el ganador es…</span><span class="luego">${fin.length > 1 ? '¡Empate en lo más alto!' : '¡El plato ganador!'}</span></h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.autor)}</h3><p>${esc(d.nombre)}, ${pts(d, x.parejo)}</p></div>`).join('')}</div>`, 4);
   trozos(x.filas, 8).forEach((l, i, t) => di('total', `<h3>Clasificación total${t.length > 1 ? ` (${i + 1} de ${t.length})` : ''}</h3>${tabla(l, x)}`));
   di('', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
   return s;
 }
-let reloj, espera, tapado = false, turno = 0;
+let reloj, espera, tapado = false;
 const vistos = new Set(); // cada redoble suena solo la primera vez que se llega a su diapositiva
 function correr() {
   clearTimeout(reloj); $('.ritmo', deck)?.remove();
   if (!pase.auto || tapado || deck.hidden || n >= dias.length - 1) return;
-  const seg = pase.seg + (dias[n].voz && voz.hay() ? 3 + 2 * dias[n].voz.luego.length : 0); // tiempo para decir los nombres y la fanfarria
-  deck.insertAdjacentHTML('beforeend', `<i class="ritmo" style="animation-duration:${seg}s"></i>`);
-  reloj = setTimeout(() => ver(n + 1), seg * 1000);
+  deck.insertAdjacentHTML('beforeend', `<i class="ritmo" style="animation-duration:${pase.seg}s"></i>`);
+  reloj = setTimeout(() => ver(n + 1), pase.seg * 1000);
 }
 function destapar() {
   clearTimeout(espera);
   tapado = false;
   $('.dia', deck)?.classList.remove('tapado');
-  const d = dias[n], hablar = d.voz && voz.hay(), mio = ++turno;
-  voz.callar();
-  musica.cortar(true, !hablar && d.h.includes('class="conf"'));
-  if (hablar) espera = setTimeout(async () => { await voz.decir(...d.voz.luego); if (mio === turno) musica.fanfarria(); }, 650);
+  musica.cortar(true, dias[n].h.includes('class="conf"'));
   correr();
 }
-// Primero la frase, si la hay, y despues el redoble.
-async function tapar() {
-  const d = dias[n], mio = ++turno;
+function tapar() {
   tapado = true;
-  if (d.voz && voz.hay()) { await voz.decir(d.voz.antes); if (mio !== turno) return; }
-  musica.redoble(d.redoble);
-  espera = setTimeout(destapar, d.redoble * 1000);
+  musica.redoble(dias[n].redoble);
+  espera = setTimeout(destapar, dias[n].redoble * 1000);
 }
-// Deja en silencio lo que estuviera a medias en la diapositiva.
-function soltar() { turno++; clearTimeout(espera); voz.callar(); if (tapado) musica.cortar(); tapado = false; }
+function soltar() { clearTimeout(espera); if (tapado) musica.cortar(); tapado = false; }
 function ver(i) {
   if (!dias.length) return;
   const d = Math.max(0, Math.min(dias.length - 1, i));
@@ -392,7 +378,7 @@ deck.addEventListener('click', e => {
   const m = e.target.closest('button')?.dataset.m;
   if (m === 'x') return cerrarDeck();
   if (m === 'p') return cambiarPantalla();
-  if (m === 's') { voz.callar(); return musica.alternar(); }
+  if (m === 's') return musica.alternar();
   if (m === 'a') return ponerPase({ auto: !pase.auto });
   if (m) return ver(n + +m);
   if (e.target.closest('.mando')) return;
@@ -403,7 +389,7 @@ addEventListener('keydown', e => {
   const k = e.key;
   if (dlg.open || !cuenta.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (k === 'f' || k === 'F') return cambiarPantalla();
-  if (k === 'm' || k === 'M') { voz.callar(); return musica.alternar(); }
+  if (k === 'm' || k === 'M') return musica.alternar();
   if (!pasa.hidden) {
     if (k === 'Escape') cerrarPasa();
     if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); ensenar(cual + (k === 'ArrowRight' ? 1 : -1)); }

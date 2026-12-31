@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Concurso en la tele</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css">
+<title>Concurso en la tele</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css?v=3e073488">
 <style>
 body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:clamp(16px,1.25vw,24px)}
 .barra{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:0 3vw;color:#fff}
@@ -36,9 +36,9 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:
 .luces{height:min(92px,9.5vh)}
 .barra{gap:8px 1vw}.barra h1{font-size:min(3vw,5.6vh)}.barra button{font-size:.92em;padding:4px 1.1vw;min-height:0;height:2.7em}.fases li{padding:4px 1.1vw}
 #panel{height:100%;min-height:0;padding:2vh 3vw 4.5vh;grid-template-rows:minmax(0,1fr)}
-#panel>.qrs{max-height:100%;grid-template-rows:auto minmax(0,1fr);gap:1.2vh;padding:2.2vh 1.4vw}
+#panel>.qrs{gap:1.2vh;padding:2.2vh 1.4vw}
 #panel>.qrs h2{font-size:min(2.2vw,4vh)}
-#panel>.qrs>.qr{width:100%;height:100%;max-height:64vh;min-height:0;margin:0}
+#panel>.qrs>.qr{width:27vw;height:27vw;max-width:60vh;max-height:60vh;margin:0}
 .der{height:100%;overflow:auto;scrollbar-width:none}
 .dentro{display:grid;gap:2.2vh;align-content:start}
 .gran strong{font-size:min(8vw,14vh)}.gran span{font-size:min(2.6vw,4.6vh)}
@@ -114,7 +114,7 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 <div id="deck" class="quieto" hidden></div>
 <div id="pasa" hidden></div>
 <div id="cuenta" role="alertdialog" aria-label="Cuenta atrás" hidden></div>
-<script src="config.js"></script><script src="comun.js"></script><script src="musica.js"></script>
+<script src="config.js?v=28cbc751"></script><script src="comun.js?v=c025304c"></script><script src="musica.js?v=1a42ef52"></script>
 <script>{
 // La clave llega una vez en el enlace (#clave=...), se recuerda en este navegador y se quita de la barra.
 const enlace = /^#clave=([0-9a-f]{32})$/.exec(location.hash)?.[1];
@@ -123,6 +123,9 @@ const llave = enlace || guarda.leer('clave-tele') || '';
 const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: d }); reconectar(); };
 const base = new URL('./', location.href).href;
 const panel = $('#panel'), dlg = $('#d'), deck = $('#deck');
+// El QR sale siempre, aunque falle la conexion o falte la clave.
+const provisional = html => { panel.innerHTML = `<section class="qrs"><h2>Escanea y apúntate</h2>${qr(base)}</section><section class="der"><div class="dentro">${html}</div></section>`; };
+provisional('<p>Conectando…</p>');
 let ponerGrupos = null, v = null, dias = [], n = 0, huella = '';
 // Como se pasa la presentacion; se recuerda en este navegador.
 const pase = { auto: false, seg: 8, ...guarda.leer('pase') };
@@ -137,7 +140,7 @@ const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_versi
   pintar();
   refrescarPasa();
   vigilar();
-}, () => { panel.innerHTML = '<div class="qrs"><h2>Falta la clave</h2><p>Abre esta página con el enlace completo de la tele, el que termina en #clave=…</p></div>'; });
+}, () => { provisional('<h2>Falta la clave</h2><p>Para controlar el concurso, abre esta página con el enlace completo de la tele, el que termina en #clave=…</p>'); });
 
 function pintar() {
   for (const li of document.querySelectorAll('.fases li')) li.className = li.dataset.f === v.fase ? 'ya' : '';

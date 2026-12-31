@@ -120,7 +120,7 @@ const GRABADO = {};
 for (const n of ['redoble', 'golpe']) GRABADO[n] = fetch(n + '.wav').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
 const musica = (() => {
   let ctx, fondo, efectos, toca, reloj, n = 0, cuando = 0, tenso = false, callada = false, cinta = {}, rollo = null, quiere = guarda.leer('musica') !== false, avisar = () => {};
-  const suena = () => quiere && ctx?.state === 'running';
+  const suena = () => quiere && !!ctx && ctx.state === 'running';
   function programar() {
     if (!suena() || callada) return;
     if (cuando < ctx.currentTime) cuando = ctx.currentTime + .06;
@@ -158,7 +158,7 @@ const musica = (() => {
       quiere = !suena();
       guarda.poner('musica', quiere);
       if (quiere) return arrancar();
-      ctx?.suspend().then(avisar);
+      if (ctx) ctx.suspend().then(avisar);
     },
     tension(si) { if (si !== tenso) { tenso = si; n = 0; } },
     pitido(ultimo) { if (suena()) toca.efectos.pitido(ctx.currentTime + .02, ultimo); },
@@ -194,3 +194,4 @@ const musica = (() => {
     },
   };
 })();
+for (const k of ['fondo', 'redoble', 'cortar', 'fanfarria', 'tension', 'pitido']) { const g = musica[k]; musica[k] = (...a) => { try { return g(...a); } catch (e) { console.error(e); } }; }

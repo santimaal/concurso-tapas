@@ -1,6 +1,9 @@
+// Para navegadores de tele antiguos.
+if (![].flatMap) Array.prototype.flatMap = function (g) { return [].concat(...this.map(g)); };
+if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const [k, v] of l) o[k] = v; return o; };
 // Utilidades compartidas por el movil y la tele.
 const $ = (s, r = document) => r.querySelector(s);
-const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PREMIO = {
   sabor: { n: 'sabor', t: 'Mejor sabor', p: '¿Cuáles están más ricos?' },
   presentacion: { n: 'presentación', t: 'Mejor presentación', p: '¿Cuáles entran más por los ojos?' },
@@ -68,18 +71,18 @@ for (const g of document.querySelectorAll('.luces')) {
 async function rpc(nombre, datos) {
   let r;
   try {
-    r = await fetch(`${NUBE}/rest/v1/rpc/concurso_${nombre}`, { method: 'POST', headers: { apikey: LLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(datos), signal: AbortSignal.timeout?.(15000) });
+    r = await fetch(`${NUBE}/rest/v1/rpc/concurso_${nombre}`, { method: 'POST', headers: { apikey: LLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(datos), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
   } catch { throw new Error('No hay conexión. Comprueba tu cobertura y prueba otra vez.'); }
   if (r.status === 204) return null;
   const j = await r.json().catch(() => null);
-  if (!r.ok) throw Object.assign(new Error(j?.code === 'P0001' ? j.message : 'Algo ha fallado. Prueba otra vez.'), { pista: j?.hint });
+  if (!r.ok) throw Object.assign(new Error(j && j.code === 'P0001' ? j.message : 'Algo ha fallado. Prueba otra vez.'), { pista: j && j.hint });
   return j;
 }
 async function subirFoto(dato) {
   const bin = Uint8Array.from(atob(dato.split(',')[1]), c => c.charCodeAt(0)), nombre = aleatorio() + '.jpg';
   let r;
   try { r = await fetch(`${NUBE}/storage/v1/object/fotos/${nombre}`, { method: 'POST', headers: { apikey: LLAVE, 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000' }, body: bin }); } catch { r = null; }
-  if (!r?.ok) throw new Error('No se ha podido subir la foto. Prueba otra vez o quítala.');
+  if (!r || !r.ok) throw new Error('No se ha podido subir la foto. Prueba otra vez o quítala.');
   return nombre;
 }
 
@@ -100,7 +103,7 @@ function conectar(pedir, alLlegar, alFallar) {
       fallos = 0; aviso.hidden = true;
       if (v && t === turno) { version = v.version; alLlegar(v); }
     } catch (e) {
-      if (e.pista) alFallar?.(e); else if (++fallos > 1) aviso.hidden = false;
+      if (e.pista) { if (alFallar) alFallar(e); } else if (++fallos > 1) aviso.hidden = false;
       if (!e.pista && !e.message.startsWith('No hay') && !e.message.startsWith('Algo')) console.error(e);
     }
     ocupado = false;
@@ -148,10 +151,10 @@ async function reducir(archivo) {
 let nForm = 0;
 const MAX_PLATOS = 6;
 function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
-  const n = ++nForm, mio = valor?.grupo ? valor.equipo : null;
+  const n = ++nForm, mio = valor && valor.grupo ? valor.equipo : null;
   const v = (valor && { ...valor, modo: valor.grupo ? 'grupo' : 'solo' }) || (borrador && guarda.leer(borrador)) || {};
   // Del borrador solo vuelven los platos con nombre: por defecto se pide uno.
-  const previos = (v.platos || []).filter(p => valor || p.nombre?.trim());
+  const previos = (v.platos || []).filter(p => valor || (p.nombre || '').trim());
   const platos = (previos.length ? previos : [{}]).map(p => ({ id: p.id, nombre: p.nombre || '', foto: p.foto || null })), quitados = [];
   let leyendo = 0, elegido = mio || v.equipo || null; // null: aun no ha elegido; '': grupo nuevo
   caja.innerHTML = `<form class="ficha" novalidate>
@@ -163,7 +166,7 @@ function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
     <p class="error" role="alert"></p>
     <button class="si">${esc(boton)}</button>${cancelar ? '<button type="button" class="no" data-cancelar>Cancelar</button>' : ''}</form>`;
   const f = $('form', caja), err = $('.error', f), ok = $('.si', f);
-  const modo = () => $(`[name=f${n}modo]:checked`, f)?.value;
+  const modo = () => ($(`[name=f${n}modo]:checked`, f) || {}).value;
   const seUne = () => modo() === 'grupo' && elegido && elegido !== mio;
   const leer = () => ({ nombre: $(`#f${n}n`).value, modo: modo(), equipo: modo() === 'grupo' ? elegido || null : null,
     platos: platos.map(p => ({ ...p })), quitados });
@@ -186,13 +189,13 @@ function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
     if (h === antes) return;
     antes = h;
     if (elegido && elegido !== mio && !gs.some(g => g.id === elegido)) elegido = mio;
-    const foco = document.activeElement?.id, otros = gs.filter(g => g.id !== mio);
+    const foco = document.activeElement && document.activeElement.id, otros = gs.filter(g => g.id !== mio);
     const op = (id, t, s) => `<label><input type="radio" id="f${n}g${id}" name="f${n}eq" value="${id}" ${elegido === id ? 'checked' : ''}><span><b>${esc(t)}</b><small>${esc(s)}</small></span></label>`;
     $('.grupos', f).innerHTML = (mio ? op(mio, valor.con ? `Mi grupo, con ${valor.con}` : 'Mi grupo', 'Si cambias los platos, cambian para todo el grupo') : '')
       + otros.map(g => op(esc(g.id), `Unirme a ${g.nombres}`, 'Sus platos ya están puestos')).join('')
       + op('', mio ? 'Crear otro grupo' : 'Crear un grupo nuevo', 'Pongo yo los platos y los demás se unen')
       + (otros.length || mio ? '' : '<p>Si alguien de tu grupo ya se está apuntando, espera un momento: su grupo saldrá aquí solo.</p>');
-    if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
+    if (foco && document.getElementById(foco)) document.getElementById(foco).focus({ preventScroll: true });
     verModo();
   }
   pintar(); ponerGrupos(grupos || []); verModo();
@@ -220,7 +223,7 @@ function ficha(caja, { valor, grupos, boton, enviar, cancelar, borrador }) {
     if (ok.disabled) return;
     err.textContent = ''; ok.disabled = true; ok.textContent = 'Guardando…';
     try {
-      if (!seUne()) for (const p of platos) if (p.foto?.startsWith('data:')) p.foto = await subirFoto(p.foto);
+      if (!seUne()) for (const p of platos) if (p.foto && p.foto.startsWith('data:')) p.foto = await subirFoto(p.foto);
       const d = leer();
       if (seUne()) { delete d.platos; delete d.quitados; }
       await enviar(d);

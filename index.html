@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Concurso de tapas y postres</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css?v=3e073488">
+<title>Concurso de tapas y postres</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css?v=57149bee">
 <style>
 /* Abajo queda hueco de sobra: la barra de Safari en iPhone flota sobre la pagina. */
-main{max-width:620px;margin:auto;padding:4px max(16px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:620px;margin:auto;padding:4px 16px calc(130px + env(safe-area-inset-bottom)) 16px;padding:4px max(16px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 header{color:#fff;padding:6px 4px 18px;display:grid;gap:8px}
-header h1{font-size:clamp(32px,9vw,46px)}
+header h1{font-size:9vw;font-size:clamp(32px,9vw,46px)}
 .hoja{background:#fff;border-radius:24px;padding:18px;display:grid;gap:16px}
 .arte{display:flex;justify-content:center}.arte svg{width:42%}
 .mios{display:grid;gap:10px}.mios div.f{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
@@ -32,13 +32,14 @@ small{color:var(--gris);font-size:14px;font-weight:700}
 .pie{display:grid;grid-template-columns:auto 1fr;gap:10px}
 .pie .si:only-child{grid-column:1/-1}
 #zoom{padding:0;overflow:hidden}#zoom img{width:100%;max-height:60vh;object-fit:contain;background:#000}#zoom div{padding:14px;display:grid;gap:10px;font-weight:900}
+@supports not (aspect-ratio:1){.carta .plato{height:44vw;max-height:290px}}
 </style></head><body>
 <div class="luces"></div><main id="app"><header><h1>Concurso de tapas y postres</h1><p>Conectando…</p></header></main>
 <dialog id="zoom"></dialog>
-<script src="config.js?v=28cbc751"></script><script src="comun.js?v=c025304c"></script>
+<script src="config.js?v=28cbc751"></script><script src="comun.js?v=735f2034"></script>
 <script>{
 const incrustado = new URLSearchParams(location.search).has('embed');
-const personal = /^#soy=([0-9a-f]{32})$/.exec(location.hash)?.[1];
+const personal = (/^#soy=([0-9a-f]{32})$/.exec(location.hash) || [])[1];
 let token = personal || guarda.leer('token'), v = null, clave = '', editando = false, cambiando = false, paso = 0, voto = null, ponerGrupos = null;
 if (personal && !incrustado) { guarda.poner('token', token); guarda.poner('voto', null); history.replaceState(null, '', location.pathname); }
 const app = $('#app');
@@ -49,7 +50,7 @@ const reconectar = conectar(version => rpc('vista', { p_token: token, p_version:
   v = n;
   if (!v.yo && token) { token = null; editando = false; if (!incrustado) { guarda.poner('token', null); guarda.poner('voto', null); } voto = null; }
   if (k !== clave && !(editando && v.fase === 'inscripcion')) { clave = k; pintar(); }
-  ponerGrupos?.(v.grupos || []);
+  if (ponerGrupos) ponerGrupos(v.grupos || []);
 });
 
 const mios = () => `<div class="mios">${v.yo.platos.map(d => `<div class="f">${imagen(d)}<div><b>${esc(d.nombre)}</b></div></div>`).join('')}</div>`;
@@ -75,7 +76,7 @@ function misResultados() {
   pagina(gana ? (varios ? `¡Habéis ganado, ${v.yo.nombre}!` : `¡Has ganado, ${v.yo.nombre}!`) : sube ? `¡Premio para ${varios ? 'vosotros' : 'ti'}, ${v.yo.nombre}!` : `¡Gracias por cocinar, ${v.yo.nombre}!`,
     `Así ${mis.length > 1 ? `han quedado ${varios ? 'vuestros' : 'tus'} platos` : `ha quedado ${varios ? 'vuestro' : 'tu'} plato`}.`,
     mis.map(({ d, r }) => `<section class="nota"><div class="f">${imagen(d)}<div><h2>${esc(d.nombre)}</h2><p><b>${r.pos}.º de ${N}</b>, ${pts(r, x.parejo)}</p></div></div>
-      <ul>${premios.map(p => { const y = p.filas.find(z => z.id === d.id); return `<li class="${y?.pos === 1 ? 'oro' : ''}"><span>${PREMIO[p.k].t}</span><b>${y ? `${y.pos}.º, ${pts(y, p.parejo)}` : 'Sin puntos'}</b></li>`; }).join('')}</ul></section>`).join(''));
+      <ul>${premios.map(p => { const y = p.filas.find(z => z.id === d.id); return `<li class="${y && y.pos === 1 ? 'oro' : ''}"><span>${PREMIO[p.k].t}</span><b>${y ? `${y.pos}.º, ${pts(y, p.parejo)}` : 'Sin puntos'}</b></li>`; }).join('')}</ul></section>`).join(''));
 }
 
 function apuntarse() {
@@ -128,7 +129,7 @@ function votar(error = '') {
 const ir = n => { paso = n; votar(); scrollTo(0, 0); };
 app.addEventListener('click', async e => {
   const b = e.target.closest('button');
-  if (!b || !v?.urna || !voto || !$('.pasos')) return;
+  if (!b || !v || !v.urna || !voto || !$('.pasos')) return;
   const ps = pasos(), p = ps[paso], mio = voto[p.k], d = b.dataset;
   const guardaVoto = () => { if (!incrustado) guarda.poner('voto', voto); };
   if (d.zoom) {
@@ -142,7 +143,7 @@ app.addEventListener('click', async e => {
     const i = mio.indexOf(d.id);
     if (i >= 0) mio.splice(i, 1); else if (mio.length < p.max) mio.push(d.id); else return votar(`Ya tienes ${p.max}. Toca uno de los elegidos para quitarlo.`);
     guardaVoto(); votar();
-    $(`[data-id="${d.id}"]`)?.focus({ preventScroll: true });
+    if ($(`[data-id="${d.id}"]`)) $(`[data-id="${d.id}"]`).focus({ preventScroll: true });
     // Con el podio completo, baja hasta el orden y el boton de seguir.
     if (i < 0 && mio.length === p.max) $('.pie').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     return;

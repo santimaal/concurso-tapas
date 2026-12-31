@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Concurso en la tele</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css?v=3e073488">
+<title>Concurso en la tele</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comun.css?v=57149bee">
 <style>
-body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:clamp(16px,1.25vw,24px)}
+body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:1.25vw;font-size:clamp(16px,1.25vw,24px)}
 .barra{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:0 3vw;color:#fff}
-.barra h1{font-size:clamp(28px,3.2vw,60px);flex:1 1 auto}
+.barra h1{font-size:3.2vw;font-size:clamp(28px,3.2vw,60px);flex:1 1 auto}
 .fases{display:flex;list-style:none;margin:0;padding:5px;gap:4px;background:var(--vino);border-radius:99px}
 .fases li{padding:6px 18px;border-radius:99px;font-weight:900;color:#ffd5de}
 .fases .ya{background:var(--amarillo);color:var(--tinta)}
 #panel{display:grid;grid-template-columns:minmax(300px,31vw) 1fr;gap:3vw;padding:2.2vh 3vw 3vh;align-items:start}
 .qrs{background:#fff;border-radius:28px;padding:22px;display:grid;gap:12px;text-align:center;justify-items:center}
-.qrs h2{font-size:clamp(24px,2.2vw,42px)}
-.qrs>.qr{width:min(100%,46vh);margin:-14px 0}
+.qrs h2{font-size:2.2vw;font-size:clamp(24px,2.2vw,42px)}
+.qrs>.qr{width:46vh;width:min(100%,46vh);margin:-14px 0}
 .der{color:#fff}.dentro{display:grid;gap:2.2vh;align-content:start}
 .gran{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.gran strong{font:400 clamp(60px,8vw,150px)/.9 'Lilita One',sans-serif;color:var(--amarillo)}
-.gran span{font:400 clamp(24px,2.6vw,48px)/1.05 'Lilita One',sans-serif;flex:1 1 200px}
-.gran svg{height:clamp(80px,17vh,170px);width:auto}
+.gran strong{font:400 8vw/.9 'Lilita One',sans-serif;font:400 clamp(60px,8vw,150px)/.9 'Lilita One',sans-serif;color:var(--amarillo)}
+.gran span{font:400 2.6vw/1.05 'Lilita One',sans-serif;font:400 clamp(24px,2.6vw,48px)/1.05 'Lilita One',sans-serif;flex:1 1 200px}
+.gran svg{height:17vh;height:clamp(80px,17vh,170px);width:auto}
 .der button{color:var(--tinta)}
 .gente{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .junto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:32px;border:3px dashed var(--rosa)}.junto em{font-style:normal;font-weight:900;padding-right:12px}
@@ -27,86 +27,87 @@ body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr;font-size:cl
 .botones{display:flex;flex-wrap:wrap;gap:12px}
 .botones .si{font-size:1.15em;padding-inline:28px}
 .der .botones .sec{background:var(--vino);color:#fff}
-.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,9.5vw,190px),1fr));gap:12px}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5vw,1fr));grid-template-columns:repeat(auto-fill,minmax(clamp(110px,9.5vw,190px),1fr));gap:12px}
 .muro figure{margin:0;background:#fff;color:var(--tinta);border-radius:16px;overflow:hidden}
 .muro .plato{aspect-ratio:4/3}.muro figcaption{padding:6px 10px 8px;font-weight:900;font-size:.85em;line-height:1.2;overflow-wrap:anywhere}
 /* En horizontal todo cabe en la pantalla: el QR ocupa el alto que queda y la derecha se encoge si hace falta (encajar). */
 @media(orientation:landscape){
-body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);font-size:clamp(13px,min(1.25vw,2.2vh),26px)}
-.luces{height:min(92px,9.5vh)}
-.barra{gap:8px 1vw}.barra h1{font-size:min(3vw,5.6vh)}.barra button{font-size:.92em;padding:4px 1.1vw;min-height:0;height:2.7em}.fases li{padding:4px 1.1vw}
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);font-size:2.2vh;font-size:clamp(13px,min(1.25vw,2.2vh),26px)}
+.luces{height:9.5vh;height:min(92px,9.5vh)}
+.barra{gap:8px 1vw}.barra h1{font-size:5.6vh;font-size:min(3vw,5.6vh)}.barra button{font-size:.92em;padding:4px 1.1vw;min-height:0;height:2.7em}.fases li{padding:4px 1.1vw}
 #panel{height:100%;min-height:0;padding:2vh 3vw 4.5vh;grid-template-rows:minmax(0,1fr)}
 #panel>.qrs{gap:1.2vh;padding:2.2vh 1.4vw}
-#panel>.qrs h2{font-size:min(2.2vw,4vh)}
+#panel>.qrs h2{font-size:4vh;font-size:min(2.2vw,4vh)}
 #panel>.qrs>.qr{width:27vw;height:27vw;max-width:60vh;max-height:60vh;margin:0}
 .der{height:100%;overflow:auto;scrollbar-width:none}
 .dentro{display:grid;gap:2.2vh;align-content:start}
-.gran strong{font-size:min(8vw,14vh)}.gran span{font-size:min(2.6vw,4.6vh)}
+.gran strong{font-size:14vh;font-size:min(8vw,14vh)}.gran span{font-size:4.6vh;font-size:min(2.6vw,4.6vh)}
 }
-dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%);margin:auto}
+dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:70%;width:min(260px,70%);margin:auto}
 .caja label.tic{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:700}.tic input{width:22px;height:22px}
-#d.marco{width:min(480px,94vw);padding:0;overflow:hidden}#d iframe{border:0;width:100%;height:78vh;display:block}#d.marco button{border-radius:0;width:100%}
+#d.marco{width:94vw;width:min(480px,94vw);padding:0;overflow:hidden}#d iframe{border:0;width:100%;height:78vh;display:block}#d.marco button{border-radius:0;width:100%}
 .barra button{background:var(--vino);color:#fff}
 .pase{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:900}
 .pase .tipo{color:var(--tinta);min-width:300px}.pase .tipo span{background:#fff;padding:0 16px}
 .pase select{font:inherit;color:var(--tinta);min-height:48px;border-radius:12px;border:0;padding:0 12px;background:#fff}
-#cuenta{position:fixed;inset:0;z-index:30;background:var(--verde);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:3vh;padding:4vh 5vw}
-#cuenta button{color:var(--tinta)}#cuenta h2{font-size:min(7vw,12vh)}#cuenta p{font-size:min(2.6vw,4.6vh);font-weight:900}
-#cuenta b{font:400 min(34vw,46vh)/1 'Lilita One',sans-serif;color:var(--amarillo);animation:late .9s ease-out}
+#cuenta{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:var(--verde);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:3vh;padding:4vh 5vw}
+#cuenta button{color:var(--tinta)}#cuenta h2{font-size:12vh;font-size:min(7vw,12vh)}#cuenta p{font-size:4.6vh;font-size:min(2.6vw,4.6vh);font-weight:900}
+#cuenta b{font:400 46vh/1 'Lilita One',sans-serif;font:400 min(34vw,46vh)/1 'Lilita One',sans-serif;color:var(--amarillo);animation:late .9s ease-out}
 @keyframes late{from{transform:scale(1.35)}}
-#panel>.crear{grid-column:1/-1;align-self:center;justify-self:center;display:grid;gap:3vh;justify-items:center;text-align:center;color:#fff;font-size:1.3em}.crear h2{font-size:min(6vw,11vh)}.crear p{margin:0;max-width:34em}.crear .si{color:var(--tinta);font-size:1.5em;padding:.6em 1.8em}.crear .fallo{font-weight:900}.crear .fallo:empty{display:none}
+#panel>.crear{grid-column:1/-1;align-self:center;justify-self:center;display:grid;gap:3vh;justify-items:center;text-align:center;color:#fff;font-size:1.3em}.crear h2{font-size:11vh;font-size:min(6vw,11vh)}.crear p{margin:0;max-width:34em}.crear .si{color:var(--tinta);font-size:1.5em;padding:.6em 1.8em}.crear .fallo{font-weight:900}.crear .fallo:empty{display:none}
 /* pase de fotos */
-#pasa{position:fixed;inset:0;z-index:15;background:var(--rojo);color:#fff;display:grid;grid-template-columns:58vw 1fr;overflow:hidden}#pasa[hidden]{display:none}
-.fotos{position:relative;overflow:hidden}.fotos .plato{position:absolute;inset:0;animation:entra .9s ease-out}
-@keyframes entra{from{opacity:0}}
+#pasa{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:var(--rojo);color:#fff;display:grid;grid-template-columns:58vw 1fr;overflow:hidden}#pasa[hidden]{display:none}
+.fotos{position:relative;overflow:hidden}.fotos .plato{position:absolute;top:0;right:0;bottom:0;left:0;animation:aparece .9s ease-out}
+@keyframes aparece{from{opacity:0}}
 .info{display:grid;grid-template-rows:1fr auto;gap:3vh;padding:6vh 3vw 6vh;min-width:0;min-height:0}
-.rotulo{align-self:center;min-width:0}.rotulo h2{font-size:min(4.6vw,8.4vh);line-height:1.05;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.rotulo p{font-size:min(2.4vw,4.4vh);font-weight:900;color:var(--amarillo);margin:2vh 0 0;overflow-wrap:anywhere}
-.voto{background:#fff;color:var(--tinta);border-radius:3vh;padding:2.4vh 1.6vw;display:grid;grid-template-columns:min(12vw,22vh) 1fr;gap:1.4vw;align-items:center}
-.voto h3{font-size:min(2vw,3.8vh)}.voto p{font-size:min(1.4vw,2.6vh);font-weight:700;margin:.8vh 0 0;overflow-wrap:anywhere}
+.rotulo{align-self:center;min-width:0}.rotulo h2{font-size:8.4vh;font-size:min(4.6vw,8.4vh);line-height:1.05;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.rotulo p{font-size:4.4vh;font-size:min(2.4vw,4.4vh);font-weight:900;color:var(--amarillo);margin:2vh 0 0;overflow-wrap:anywhere}
+.voto{background:#fff;color:var(--tinta);border-radius:3vh;padding:2.4vh 1.6vw;display:grid;grid-template-columns:22vh 1fr;grid-template-columns:min(12vw,22vh) 1fr;gap:1.4vw;align-items:center}
+.voto h3{font-size:3.8vh;font-size:min(2vw,3.8vh)}.voto p{font-size:2.6vh;font-size:min(1.4vw,2.6vh);font-weight:700;margin:.8vh 0 0;overflow-wrap:anywhere}
 #pasa>button{position:absolute;right:2vw;top:2vh;background:var(--vino);color:#fff;transition:opacity .4s}#pasa.quieto>button:not(:focus-visible){opacity:0}#pasa.quieto{cursor:none}
 @media(orientation:portrait){#pasa{grid-template-columns:1fr;grid-template-rows:52vh 1fr}.voto{grid-template-columns:22vw 1fr}.rotulo h2{font-size:8vw}.rotulo p,.voto h3{font-size:5vw}.voto p{font-size:3.6vw}}
 /* presentacion */
-.dia.tapado>:is(.lugar,.sigue,.conf){visibility:hidden}
+.dia.tapado>.lugar,.dia.tapado>.sigue,.dia.tapado>.conf{visibility:hidden}
 .dia:not(.tapado) .antes,.dia.tapado .luego{display:none}
-.dia.tapado::after{content:'?';position:absolute;inset:14cqh 0 0;display:grid;place-items:center;font:400 52cqh/1 'Lilita One',sans-serif;animation:nervio .28s infinite alternate ease-in-out}
+.dia.tapado::after{content:'?';position:absolute;top:14vh;right:0;bottom:0;left:0;display:grid;place-items:center;font:400 52vh/1 'Lilita One',sans-serif;animation:nervio .28s infinite alternate ease-in-out}
 @keyframes nervio{from{transform:rotate(-4deg) scale(.96)}to{transform:rotate(4deg) scale(1.05)}}
-#deck{position:fixed;inset:0;z-index:20;background:var(--rojo);color:#fff;overflow:hidden;container-type:size}
-#deck .dia{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:3cqh;padding:9cqh 7cqw 11cqh;animation:entra .45s ease-out}
-@keyframes entra{from{transform:translateX(6cqw);opacity:0}}
-#deck h2{font-size:min(9cqw,17cqh)}#deck h3{font-size:min(4.4cqw,8cqh)}
-#deck p{font-size:min(2.4cqw,4.6cqh);font-weight:700;max-width:34em;text-wrap:balance}
+#deck{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--rojo);color:#fff;overflow:hidden;}
+#deck .dia{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:3vh;padding:9vh 7vw 11vh;animation:entra .45s ease-out}
+@keyframes entra{from{transform:translateX(6vw);opacity:0}}
+#deck h2{font-size:17vh;font-size:min(9vw,17vh)}#deck h3{font-size:8vh;font-size:min(4.4vw,8vh)}
+#deck p{font-size:4.6vh;font-size:min(2.4vw,4.6vh);font-weight:700;max-width:34em;text-wrap:balance}
 .dia.total{background:var(--verde)}.dia.premio{background:var(--amarillo);color:var(--tinta)}
-.dia .par{display:flex;gap:5cqw;justify-content:center}.dia .par svg{height:34cqh;width:auto}
-.cifras{display:flex;gap:7cqw}.cifras b{display:block;font:400 min(15cqw,30cqh)/1 'Lilita One',sans-serif;color:var(--amarillo)}
-.cifras span{font-size:min(2.6cqw,5cqh);font-weight:900}
-.lugar{display:flex;gap:4cqw;align-items:center;justify-content:center;flex-wrap:wrap}
-.pieza{display:grid;gap:1.6cqh;justify-items:center;max-width:78cqw}
-.pieza .plato{height:44cqh;width:min(58cqh,46cqw);border-radius:3cqh;border:1cqh solid #fff}
-.pieza.oro .plato{border-color:var(--amarillo);height:46cqh;width:min(64cqh,50cqw)}
+.dia .par{display:flex;gap:5vw;justify-content:center}.dia .par svg{height:34vh;width:auto}
+.cifras{display:flex;gap:7vw}.cifras b{display:block;font:400 30vh/1 'Lilita One',sans-serif;font:400 min(15vw,30vh)/1 'Lilita One',sans-serif;color:var(--amarillo)}
+.cifras span{font-size:5vh;font-size:min(2.6vw,5vh);font-weight:900}
+.lugar{display:flex;gap:4vw;align-items:center;justify-content:center;flex-wrap:wrap}
+.pieza{display:grid;gap:1.6vh;justify-items:center;max-width:78vw}
+.pieza .plato{height:44vh;width:58vh;width:min(58vh,46vw);border-radius:3vh;border:1vh solid #fff}
+.pieza.oro .plato{border-color:var(--amarillo);height:46vh;width:64vh;width:min(64vh,50vw)}
 .premio .pieza .plato{border-color:#fff}
-.lugar.varios .plato{height:30cqh;width:min(36cqh,24cqw)}.lugar.varios .pieza{max-width:26cqw}.lugar.varios h3{font-size:min(2.6cqw,5cqh)!important}
-.lugar.muchos{gap:2cqh 2cqw}.lugar.muchos .plato{height:16cqh;width:20cqh}.lugar.muchos h3{font-size:min(1.8cqw,3.4cqh)!important}.lugar.muchos p{font-size:min(1.4cqw,2.6cqh)!important}
-.sigue{display:flex;gap:4cqw;justify-content:center;font-weight:900;font-size:min(2cqw,3.8cqh)}
-.tabla{list-style:none;margin:0;padding:0;width:84cqw;display:grid;gap:1cqh;text-align:left}
-.tabla li{display:grid;grid-template-columns:6cqw 8cqh 1fr 18cqw 15cqw;gap:1.5cqw;align-items:center;font-size:min(2cqw,3.4cqh);font-weight:900;line-height:1.1}
-.tabla .plato{height:6.2cqh;width:8cqh;border-radius:1cqh}
-.tabla .pos{font:400 min(3.4cqw,5.4cqh)/1 'Lilita One',sans-serif;text-align:right}
+.lugar.varios .plato{height:30vh;width:36vh;width:min(36vh,24vw)}.lugar.varios .pieza{max-width:26vw}.lugar.varios h3{font-size:5vh!important;font-size:min(2.6vw,5vh)!important}
+.lugar.muchos{gap:2vh 2vw}.lugar.muchos .plato{height:16vh;width:20vh}.lugar.muchos h3{font-size:3.4vh!important;font-size:min(1.8vw,3.4vh)!important}.lugar.muchos p{font-size:2.6vh!important;font-size:min(1.4vw,2.6vh)!important}
+.sigue{display:flex;gap:4vw;justify-content:center;font-weight:900;font-size:3.8vh;font-size:min(2vw,3.8vh)}
+.tabla{list-style:none;margin:0;padding:0;width:84vw;display:grid;gap:1vh;text-align:left}
+.tabla li{display:grid;grid-template-columns:6vw 8vh 1fr 18vw 15vw;gap:1.5vw;align-items:center;font-size:3.4vh;font-size:min(2vw,3.4vh);font-weight:900;line-height:1.1}
+.tabla .plato{height:6.2vh;width:8vh;border-radius:1vh}
+.tabla .pos{font:400 5.4vh/1 'Lilita One',sans-serif;font:400 min(3.4vw,5.4vh)/1 'Lilita One',sans-serif;text-align:right}
 .tabla small{color:inherit;font-size:.78em;display:block}
 .tabla .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.1em}
-.via{height:2.6cqh;border-radius:9cqh;background:#0003}.via i{display:block;height:100%;border-radius:9cqh;background:#fff}
+.via{height:2.6vh;border-radius:9vh;background:#0003}.via i{display:block;height:100%;border-radius:9vh;background:#fff}
 .tabla .top .via i{background:var(--amarillo)}
-.ritmo{position:absolute;z-index:4;left:0;bottom:0;height:.8cqh;width:100%;background:var(--amarillo);transform-origin:left;animation:ritmo linear both}.premio~.ritmo{background:var(--rojo)}
+.ritmo{position:absolute;z-index:4;left:0;bottom:0;height:.8vh;width:100%;background:var(--amarillo);transform-origin:left;animation:ritmo linear both}.premio~.ritmo{background:var(--rojo)}
 @keyframes ritmo{from{transform:scaleX(0)}}
-.mando{position:absolute;z-index:3;inset:auto 0 0;display:flex;gap:10px;align-items:center;justify-content:center;padding:1.4cqh 2cqw}
+.mando{position:absolute;z-index:3;top:auto;right:0;bottom:0;left:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:1.4vh 2vw}
 .mando button{background:#3a0710;color:#fff;min-width:56px;min-height:44px;font-size:17px;padding:6px 16px}
 .mando span{font-weight:900;font-size:17px;background:#3a0710;color:#fff;border-radius:12px;padding:8px 14px}
 #deck.quieto .mando{opacity:0}.mando{transition:opacity .4s}#deck.quieto{cursor:none}
 .dia>:not(.conf){position:relative}.lugar.varios{align-items:flex-start}
-.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.conf i{position:absolute;top:-6cqh;width:1.3cqw;height:2.6cqh;animation:cae linear infinite}
-@keyframes cae{to{transform:translate(4cqw,112cqh) rotate(900deg)}}
-@media(max-width:760px) and (orientation:portrait){body{display:block}#panel{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.fases li{padding:5px 11px;font-size:14px}.tabla li{grid-template-columns:8cqw 1fr 24cqw}.tabla .plato,.tabla .via{display:none}.sigue{flex-wrap:wrap}}
+.conf{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-6vh;width:1.3vw;height:2.6vh;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(4vw,112vh) rotate(900deg)}}
+@media(max-width:760px) and (orientation:portrait){body{display:block}#panel{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.fases li{padding:5px 11px;font-size:14px}.tabla li{grid-template-columns:8vw 1fr 24vw}.tabla .plato,.tabla .via{display:none}.sigue{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
+@supports not (aspect-ratio:1){.muro .plato{height:7vw}}
 </style></head><body>
 <div class="luces"></div>
 <div class="barra"><h1>Concurso de tapas y postres</h1><ol class="fases"><li data-f="inscripcion">Inscripción</li><li data-f="votacion">Votación</li><li data-f="resultados">Resultados</li></ol><button id="son">Activar sonido</button><button id="lleno" hidden>Pantalla completa</button></div>
@@ -115,10 +116,10 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 <div id="deck" class="quieto" hidden></div>
 <div id="pasa" hidden></div>
 <div id="cuenta" role="alertdialog" aria-label="Cuenta atrás" hidden></div>
-<script src="config.js?v=28cbc751"></script><script src="comun.js?v=c025304c"></script><script src="musica.js?v=1a42ef52"></script>
+<script src="config.js?v=28cbc751"></script><script src="comun.js?v=735f2034"></script><script src="musica.js?v=1b1dc9be"></script>
 <script>{
 // La clave se genera al pulsar «Crear sala» y se recuerda en este navegador. Tambien vale un enlace con #clave=... para recuperar el control.
-const enlace = /^#clave=([0-9a-f]{32})$/.exec(location.hash)?.[1];
+const enlace = (/^#clave=([0-9a-f]{32})$/.exec(location.hash) || [])[1];
 if (enlace) { guarda.poner('clave-tele', enlace); history.replaceState(null, '', location.pathname); }
 let llave = enlace || guarda.leer('clave-tele') || '';
 const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: d }); reconectar(); };
@@ -153,7 +154,7 @@ const hecho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 const reconectar = conectar(version => llave ? rpc('vista_tv', { p_clave: llave, p_version: version }) : Promise.resolve(null), x => {
   v = x;
-  ponerGrupos?.(v.grupos);
+  if (ponerGrupos) ponerGrupos(v.grupos);
   const h = JSON.stringify(v.resultados);
   if (h !== huella) { huella = h; dias = v.resultados ? montar(v.resultados) : []; n = Math.min(n, Math.max(0, dias.length - 1)); if (!v.resultados) cerrarDeck(); else if (!deck.hidden) ver(n); }
   pintar();
@@ -164,7 +165,7 @@ const reconectar = conectar(version => llave ? rpc('vista_tv', { p_clave: llave,
 function pintar() {
   for (const li of document.querySelectorAll('.fases li')) li.className = li.dataset.f === v.fase ? 'ya' : '';
   const ps = v.participantes, votos = ps.filter(p => p.votado).length, f = v.fase, eqs = [...new Set(ps.map(p => p.equipo))].map(e => ps.filter(p => p.equipo === e));
-  const foco = document.activeElement?.id;
+  const foco = document.activeElement && document.activeElement.id;
   panel.innerHTML = `<section class="qrs"><h2>${f === 'inscripcion' ? 'Escanea y apúntate' : f === 'votacion' ? 'Vota desde tu móvil' : '¡Gracias por votar!'}</h2>
     ${qr(base)}</section>
   <section class="der"><div class="dentro"><div class="gran">${f === 'inscripcion' ? `<strong>${ps.length}</strong><span>${ps.length === 1 ? 'participante' : 'participantes'}<br>${uds(eqs.reduce((a, g) => a + g[0].platos.length, 0), 'plato', 'platos')}</span>` : `<strong>${votos}</strong><span>de ${ps.length} ya han votado</span>`}${DIBUJO.tapa}${DIBUJO.postre}</div>
@@ -176,7 +177,7 @@ function pintar() {
     ${f === 'inscripcion' ? '' : `<div class="pase"><span>Presentación:</span><div class="tipo" role="radiogroup" aria-label="Presentación">${[[false, 'Manual'], [true, 'Automática']].map(([a, t]) => `<label><input type="radio" id="pase-${a}" name="pase" value="${a}" ${pase.auto === a ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${pase.auto ? `<select id="pase-seg" aria-label="Segundos por diapositiva">${[5, 8, 12, 20].map(s => `<option value="${s}" ${s === pase.seg ? 'selected' : ''}>${s} segundos cada una</option>`).join('')}</select>` : ''}</div>`}
     ${f === 'votacion' ? `<div class="muro">${eqs.flatMap(g => g[0].platos).sort((x, y) => x.id < y.id ? -1 : 1).map(d => `<figure>${imagen(d)}<figcaption>${esc(d.nombre)}</figcaption></figure>`).join('')}</div>` : ''}</div></section>`;
   encajar();
-  if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
+  if (foco && document.getElementById(foco)) document.getElementById(foco).focus({ preventScroll: true });
 }
 
 // Encoge la columna derecha hasta que quepa sin desplazarse.
@@ -187,7 +188,7 @@ function encajar() {
   if (matchMedia('(orientation:landscape)').matches) for (let z = .95; z > .44 && der.scrollHeight > der.clientHeight + 1; z -= .05) den.style.zoom = z;
 }
 addEventListener('resize', encajar);
-document.fonts?.ready.then(encajar);
+if (document.fonts) document.fonts.ready.then(encajar);
 
 // ---- dialogos ----
 function dialogo(html, clase = '') { ponerGrupos = null; dlg.className = clase; dlg.innerHTML = `<div class="caja">${html}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
@@ -230,7 +231,7 @@ panel.addEventListener('click', e => {
   if (b.id === 'a-crear') return crearSala(b);
   if (b.dataset.p) return persona(v.participantes.find(p => p.id === b.dataset.p));
   const faltan = v.participantes.filter(p => !p.votado).map(p => p.nombre);
-  ({
+  const hacer = {
     'a-votar': () => preguntar('¿Empezar la votación?', `Hay ${v.participantes.length} participantes. Se cierra la inscripción y los móviles pasan a votar.`, 'Empezar', async () => { await fase('votacion'); abrirPasa(); }),
     'a-cerrar': () => preguntar(faltan.length ? `${faltan.length === 1 ? 'Falta 1' : `Faltan ${faltan.length}`} por votar` : 'Ya han votado todos', faltan.length ? `Si cierras ahora, no contará el voto de: ${faltan.join(', ')}.` : 'Se cierra la votación y empieza la presentación.', 'Cerrar y ver resultados', async () => { pantalla(); await verResultados(); }),
     'a-inscripcion': () => preguntar('¿Volver a inscripción?', 'Los votos se conservan, pero si se añaden platos cada persona tendrá que colocarlos y volver a enviar su voto.', 'Volver', () => fase('inscripcion')),
@@ -239,13 +240,14 @@ panel.addEventListener('click', e => {
     'a-moviles': () => preguntar('¿Enviar los resultados a los móviles?', 'Cada persona verá en qué puesto han quedado sus platos. Al terminar la presentación se envían solos.', 'Enviar', () => mandar('acabado', {})),
     'a-pasa': abrirPasa,
     'a-ajustes': ajustes,
-  })[b.id]?.();
+  }[b.id];
+  if (hacer) hacer();
 });
 
 // ---- presentacion ----
 const raiz = document.documentElement, puede = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
 const llena = () => document.fullscreenElement || document.webkitFullscreenElement;
-const pantalla = () => { if (!llena()) try { puede?.call(raiz)?.catch?.(() => {}); } catch { /* no disponible */ } };
+const pantalla = () => { if (!llena()) try { const r = puede && puede.call(raiz); if (r && r.catch) r.catch(() => {}); } catch { /* no disponible */ } };
 const cambiarPantalla = () => llena() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : pantalla();
 const rotular = () => { const t = llena() ? 'Salir de pantalla completa' : 'Pantalla completa'; $('#lleno').hidden = !puede; $('#lleno').textContent = t; const b = $('[data-m=p]', deck); if (b) b.textContent = t; };
 $('#lleno').onclick = cambiarPantalla;
@@ -255,10 +257,10 @@ rotular();
 const rotularSon = () => { const t = musica.suena() ? 'Quitar sonido' : 'Activar sonido'; $('#son').textContent = t; const b = $('[data-m=s]', deck); if (b) b.textContent = t; };
 musica.alCambiar(rotularSon);
 $('#son').onclick = () => musica.alternar();
-for (const e of ['click', 'keydown']) addEventListener(e, x => { if (!musica.suena() && !x.target.closest?.('#son,[data-m=s]') && !/^[mM]$/.test(x.key || '')) musica.arrancar(); }, true);
+for (const e of ['click', 'keydown']) addEventListener(e, x => { if (!musica.suena() && !(x.target.closest && x.target.closest('#son,[data-m=s]')) && !/^[mM]$/.test(x.key || '')) musica.arrancar(); }, true);
 
 // La tele no se apaga mientras esta pagina esta a la vista.
-const despierta = () => { if (!document.hidden) navigator.wakeLock?.request('screen').catch(() => {}); };
+const despierta = () => { if (!document.hidden && navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); };
 despierta(); document.addEventListener('visibilitychange', despierta);
 
 // ---- pase de fotos: mientras se vota, cada plato en grande ----
@@ -266,7 +268,7 @@ const pasa = $('#pasa');
 let platos = [], cual = 0, girar = null;
 const mover2 = () => { pasa.classList.remove('quieto'); clearTimeout(pasa.t); pasa.t = setTimeout(() => pasa.classList.add('quieto'), 3500); };
 function abrirPasa() {
-  if (v?.fase !== 'votacion') return;
+  if (!v || v.fase !== 'votacion') return;
   pasa.innerHTML = `<div class="fotos"></div><div class="info"><div class="rotulo"></div><div class="voto"><div class="qr2">${qr(base)}</div><div><h3>Vota desde tu móvil</h3><p class="cuantos"></p></div></div></div><button>Volver al panel</button>`;
   $('button', pasa).onclick = cerrarPasa;
   pasa.hidden = false; cual = 0; platos = [];
@@ -276,7 +278,7 @@ function cerrarPasa() { pasa.hidden = true; clearTimeout(girar); }
 function refrescarPasa() {
   if (pasa.hidden) return;
   if (v.fase !== 'votacion') return cerrarPasa();
-  const id = platos[cual]?.id, vistosEq = new Set(), antes = JSON.stringify(platos), ps = v.participantes, faltan = ps.filter(p => !p.votado).map(p => p.nombre);
+  const id = (platos[cual] || {}).id, vistosEq = new Set(), antes = JSON.stringify(platos), ps = v.participantes, faltan = ps.filter(p => !p.votado).map(p => p.nombre);
   platos = ps.filter(p => !vistosEq.has(p.equipo) && vistosEq.add(p.equipo)).flatMap(p => { const autor = ps.filter(x => x.equipo === p.equipo).map(x => x.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1'); return p.platos.map(d => ({ ...d, autor })); }).sort((a, b) => a.id < b.id ? -1 : 1);
   $('.cuantos', pasa).textContent = `${ps.length - faltan.length} de ${ps.length} ya han votado.${faltan.length && faltan.length <= 6 ? ` ${faltan.length === 1 ? 'Falta' : 'Faltan'}: ${faltan.join(', ')}.` : ''}`;
   if (JSON.stringify(platos) !== antes) ensenar(Math.max(0, platos.findIndex(d => d.id === id)));
@@ -340,15 +342,15 @@ function montar(r) {
   for (const p of [3, 2]) if (q(p).length) di('total', `<h3>${p === 3 ? 'Tercer puesto' : 'Segundo puesto'}${q(p).length > 1 ? ' (empate)' : ''}</h3>${lugar(q(p), x.parejo)}`, 2.4);
   const fin = q(1);
   // El titulo tapado es siempre el mismo, para no chivar si hay empate o si gana un grupo.
-  di('total', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)"><span class="antes">Y el ganador es…</span><span class="luego">${fin.length > 1 ? '¡Empate en lo más alto!' : '¡El plato ganador!'}</span></h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.autor)}</h3><p>${esc(d.nombre)}, ${pts(d, x.parejo)}</p></div>`).join('')}</div>`, 4);
+  di('total', `${confeti()}<h2 style="font-size:min(6.4vw,11vh)"><span class="antes">Y el ganador es…</span><span class="luego">${fin.length > 1 ? '¡Empate en lo más alto!' : '¡El plato ganador!'}</span></h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.autor)}</h3><p>${esc(d.nombre)}, ${pts(d, x.parejo)}</p></div>`).join('')}</div>`, 4);
   trozos(x.filas, 8).forEach((l, i, t) => di('total', `<h3>Clasificación total${t.length > 1 ? ` (${i + 1} de ${t.length})` : ''}</h3>${tabla(l, x)}`));
-  di('', `${confeti()}<h2 style="font-size:min(6.4cqw,11cqh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
+  di('', `${confeti()}<h2 style="font-size:min(6.4vw,11vh)">¡Enhorabuena!</h2><div class="lugar ${tam(fin)}">${fin.map(d => `<div class="pieza oro">${imagen(d)}<h3>${esc(d.nombre)}</h3><p>${esc(d.autor)}</p></div>`).join('')}</div><p>Gracias a todos por cocinar, comer y votar.</p>`);
   return s;
 }
 let reloj, espera, tapado = false;
 const vistos = new Set(); // cada redoble suena solo la primera vez que se llega a su diapositiva
 function correr() {
-  clearTimeout(reloj); $('.ritmo', deck)?.remove();
+  clearTimeout(reloj); if ($('.ritmo', deck)) $('.ritmo', deck).remove();
   if (!pase.auto || tapado || deck.hidden || n >= dias.length - 1) return;
   deck.insertAdjacentHTML('beforeend', `<i class="ritmo" style="animation-duration:${pase.seg}s"></i>`);
   reloj = setTimeout(() => ver(n + 1), pase.seg * 1000);
@@ -356,7 +358,7 @@ function correr() {
 function destapar() {
   clearTimeout(espera);
   tapado = false;
-  $('.dia', deck)?.classList.remove('tapado');
+  if ($('.dia', deck)) $('.dia', deck).classList.remove('tapado');
   musica.cortar(true, dias[n].h.includes('class="conf"'));
   correr();
 }
@@ -398,18 +400,18 @@ let toque = null;
 deck.addEventListener('pointerdown', e => { toque = e.clientX; });
 deck.addEventListener('click', e => {
   mover();
-  const m = e.target.closest('button')?.dataset.m;
+  const m = (e.target.closest('button') || { dataset: {} }).dataset.m;
   if (m === 'x') return cerrarDeck();
   if (m === 'p') return cambiarPantalla();
   if (m === 's') return musica.alternar();
   if (m === 'a') return ponerPase({ auto: !pase.auto });
   if (m) return ver(n + +m);
   if (e.target.closest('.mando')) return;
-  const dx = e.clientX - (toque ?? e.clientX);
+  const dx = e.clientX - (toque == null ? e.clientX : toque);
   ver(n + (Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : e.clientX < innerWidth / 4 ? -1 : 1));
 });
 addEventListener('keydown', e => {
-  const k = e.key;
+  const k = { Right: 'ArrowRight', Left: 'ArrowLeft', Up: 'ArrowUp', Down: 'ArrowDown', Esc: 'Escape' }[e.key] || e.key; // nombres antiguos
   if (dlg.open || !cuenta.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (k === 'f' || k === 'F') return cambiarPantalla();
   if (k === 'm' || k === 'M') return musica.alternar();

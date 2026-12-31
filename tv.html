@@ -54,6 +54,7 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 #cuenta button{color:var(--tinta)}#cuenta h2{font-size:min(7vw,12vh)}#cuenta p{font-size:min(2.6vw,4.6vh);font-weight:900}
 #cuenta b{font:400 min(34vw,46vh)/1 'Lilita One',sans-serif;color:var(--amarillo);animation:late .9s ease-out}
 @keyframes late{from{transform:scale(1.35)}}
+#panel>.crear{grid-column:1/-1;align-self:center;justify-self:center;display:grid;gap:3vh;justify-items:center;text-align:center;color:#fff;font-size:1.3em}.crear h2{font-size:min(6vw,11vh)}.crear p{margin:0;max-width:34em}.crear .si{color:var(--tinta);font-size:1.5em;padding:.6em 1.8em}.crear .fallo{font-weight:900}.crear .fallo:empty{display:none}
 /* pase de fotos */
 #pasa{position:fixed;inset:0;z-index:15;background:var(--rojo);color:#fff;display:grid;grid-template-columns:58vw 1fr;overflow:hidden}#pasa[hidden]{display:none}
 .fotos{position:relative;overflow:hidden}.fotos .plato{position:absolute;inset:0;animation:entra .9s ease-out}
@@ -116,23 +117,41 @@ dialog{font-size:17px}.caja{display:grid;gap:14px}.caja .qr{width:min(260px,70%)
 <div id="cuenta" role="alertdialog" aria-label="Cuenta atrás" hidden></div>
 <script src="config.js?v=28cbc751"></script><script src="comun.js?v=c025304c"></script><script src="musica.js?v=1a42ef52"></script>
 <script>{
-// La clave llega una vez en el enlace (#clave=...), se recuerda en este navegador y se quita de la barra.
+// La clave se genera al pulsar «Crear sala» y se recuerda en este navegador. Tambien vale un enlace con #clave=... para recuperar el control.
 const enlace = /^#clave=([0-9a-f]{32})$/.exec(location.hash)?.[1];
 if (enlace) { guarda.poner('clave-tele', enlace); history.replaceState(null, '', location.pathname); }
-const llave = enlace || guarda.leer('clave-tele') || '';
+let llave = enlace || guarda.leer('clave-tele') || '';
 const mandar = async (a, d) => { await rpc('admin', { p_clave: llave, p_accion: a, p_datos: d }); reconectar(); };
 const base = new URL('./', location.href).href;
 const panel = $('#panel'), dlg = $('#d'), deck = $('#deck');
 // El QR sale siempre, aunque falle la conexion o falte la clave.
 const provisional = html => { panel.innerHTML = `<section class="qrs"><h2>Escanea y apúntate</h2>${qr(base)}</section><section class="der"><div class="dentro">${html}</div></section>`; };
-provisional('<p>Conectando…</p>');
+// Sin sala en este navegador: un solo boton para crearla.
+function sinSala() {
+  if ($('#a-crear')) return;
+  panel.innerHTML = '<section class="crear"><h2>Empieza el concurso</h2><p>Crea la sala y aparecerá el QR para que se apunte todo el mundo.</p><button class="si" id="a-crear">Crear sala</button><p class="fallo" role="alert"></p></section>';
+}
+async function crearSala(boton) {
+  const nueva = guarda.leer('clave-nueva') || aleatorio();
+  guarda.poner('clave-nueva', nueva); // si se corta la conexion, el reintento usa la misma
+  boton.disabled = true;
+  try {
+    await rpc('crear', { p_clave: nueva });
+    llave = nueva; guarda.poner('clave-tele', nueva); guarda.poner('clave-nueva', null);
+    provisional('<p>Conectando…</p>'); reconectar();
+  } catch (e) {
+    boton.disabled = false;
+    $('.fallo', panel).textContent = e.pista === 'ocupado' ? 'Ya hay un concurso en marcha en otra pantalla. Ábrelo allí, o vacíalo desde Ajustes para crear uno nuevo aquí.' : e.message;
+  }
+}
+if (llave) provisional('<p>Conectando…</p>'); else sinSala();
 let ponerGrupos = null, v = null, dias = [], n = 0, huella = '';
 // Como se pasa la presentacion; se recuerda en este navegador.
 const pase = { auto: false, seg: 8, ...guarda.leer('pase') };
 const ponerPase = x => { Object.assign(pase, x); guarda.poner('pase', pase); if (v) pintar(); if (!deck.hidden) ver(n); };
 const hecho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 6L20 5"/></svg>';
 
-const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_version: version }), x => {
+const reconectar = conectar(version => llave ? rpc('vista_tv', { p_clave: llave, p_version: version }) : Promise.resolve(null), x => {
   v = x;
   ponerGrupos?.(v.grupos);
   const h = JSON.stringify(v.resultados);
@@ -140,7 +159,7 @@ const reconectar = conectar(version => rpc('vista_tv', { p_clave: llave, p_versi
   pintar();
   refrescarPasa();
   vigilar();
-}, () => { provisional('<h2>Falta la clave</h2><p>Para controlar el concurso, abre esta página con el enlace completo de la tele, el que termina en #clave=…</p>'); });
+}, sinSala);
 
 function pintar() {
   for (const li of document.querySelectorAll('.fases li')) li.className = li.dataset.f === v.fase ? 'ya' : '';
@@ -208,6 +227,7 @@ panel.addEventListener('change', e => {
 });
 panel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'a-crear') return crearSala(b);
   if (b.dataset.p) return persona(v.participantes.find(p => p.id === b.dataset.p));
   const faltan = v.participantes.filter(p => !p.votado).map(p => p.nombre);
   ({
